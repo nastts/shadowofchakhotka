@@ -27,7 +27,7 @@ public class MainMenuScreen extends ScalableGameScreen {
 
         // Render the main menu
         DrawMainMenu DMM = new DrawMainMenu();
-        DMM.draw(new DrawingMenuContext(getWorldWidth(),getWorldHeight()));
+        //DMM.draw(new DrawingMenuContext(getWorldWidth(),getWorldHeight()));
 
     }
 

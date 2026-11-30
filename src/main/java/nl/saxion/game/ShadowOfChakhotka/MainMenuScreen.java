@@ -1,7 +1,8 @@
 package nl.saxion.game.ShadowOfChakhotka;
 
 import com.badlogic.gdx.Input;
-import com.badlogic.gdx.graphics.Color;
+import nl.saxion.game.ContextClasses.DrawingMenuContext;
+import nl.saxion.game.DrawingClasses.DrawMainMenu;
 import nl.saxion.gameapp.GameApp;
 import nl.saxion.gameapp.screens.ScalableGameScreen;
 
@@ -69,7 +70,7 @@ public class MainMenuScreen extends ScalableGameScreen {
             GameApp.quit();
         }
 
-        GameApp.clearScreen("black");
+        /*GameApp.clearScreen("black");
 
         GameApp.enableTransparency();
 
@@ -88,7 +89,11 @@ public class MainMenuScreen extends ScalableGameScreen {
         GameApp.drawTextCentered("basic", "Settings", getWorldWidth()/2, getWorldHeight() - 400, "white");
         GameApp.drawTextCentered("basic", "Exit", getWorldWidth()/2, getWorldHeight() - 500, "white");
 
-        GameApp.endSpriteRendering();
+        GameApp.endSpriteRendering();*/
+        System.out.println("Calling DrawMainMenu");
+        DrawMainMenu DMM = new DrawMainMenu();
+        DMM.draw(new DrawingMenuContext(getWorldWidth(), getWorldHeight(), RECTANGLE_BUTTON_WIDTH, RECTANGLE_BUTTON_HEIGHT, RECTANGLE_BUTTON_X, start_button, settings_button, exit_button));
+        System.out.println("success");
     }
 
     @Override
