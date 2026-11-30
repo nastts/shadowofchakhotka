@@ -1,6 +1,6 @@
 package nl.saxion.game.ContextClasses;
 
-import nl.saxion.game.yourgamename.Box;
+import nl.saxion.game.Objects.Box;
 
 public class DrawingMainWindowContext {
     public float worldWith;

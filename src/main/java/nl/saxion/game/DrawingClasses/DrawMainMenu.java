@@ -3,7 +3,7 @@ package nl.saxion.game.DrawingClasses;
 import nl.saxion.game.ContextClasses.DrawingMenuContext;
 import nl.saxion.gameapp.GameApp;
 
-public class DrawMainMenu extends DrawManager<DrawingMenuContext> {
+public class DrawMainMenu extends DrawTemplate<DrawingMenuContext> {
   public void draw(DrawingMenuContext context){
         layerOne(context);
         layerTwo(context);

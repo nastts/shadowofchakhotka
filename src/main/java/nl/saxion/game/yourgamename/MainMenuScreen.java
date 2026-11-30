@@ -14,6 +14,7 @@ public class MainMenuScreen extends ScalableGameScreen {
     @Override
     public void show() {
         GameApp.addFont("basic", "fonts/basic.ttf", 100);
+
     }
 
     @Override

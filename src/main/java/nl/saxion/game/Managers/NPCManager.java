@@ -1,0 +1,124 @@
+package nl.saxion.game.Managers;
+
+import nl.saxion.game.Objects.NPC;
+import nl.saxion.gameapp.GameApp;
+
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.ArrayList;
+import java.util.Scanner;
+
+public class NPCManager {
+    private final ArrayList<ArrayList<String>> firstNames; //first array is for Male names second is for female names
+    private final ArrayList<ArrayList<String>> lastNames; //first array is for Male names second is for female names
+    private final ArrayList<NPC> npcList;
+
+    public NPCManager() throws FileNotFoundException {
+       this.firstNames = getNamesFromFile(new File("src/main/resources/NPC name files/First names.txt"));
+       this.lastNames = getNamesFromFile(new File("src/main/resources/NPC name files/LastNames.txt"));
+       this.npcList = createNpcs();
+    }
+
+    private ArrayList<ArrayList<String>> getNamesFromFile(File inputFile) throws FileNotFoundException {
+
+        ArrayList<ArrayList<String>> output = new ArrayList<>();
+        output.add(new ArrayList<>());
+        output.add(new ArrayList<>());
+
+        Scanner scr = new Scanner(inputFile).useDelimiter(",");
+
+        scr.nextLine();
+
+        while(scr.hasNextLine()){
+            output.get(0).add(scr.next().replace(",",""));
+            output.get(1).add(scr.nextLine().replace(",",""));
+        }
+
+        scr.close();
+        return output;
+    }
+
+    private ArrayList<NPC> createNpcs(){
+            ArrayList<NPC> output = new ArrayList<>();
+
+            for(int i = 0;i< 120;i++){
+                String gender = getRandomGender();
+                output.add(new NPC(gender,selectName(gender), getTemperature(sicknessLevel()),null,null));
+            }
+            return output;
+    }
+
+    private int sicknessLevel(){
+        return GameApp.randomInt(0,4);
+    }
+
+    private String getRandomGender(){
+        String[] output = {"Male","Female","Null"};
+
+        if(lastNames.get(0).isEmpty() && !lastNames.get(1).isEmpty()){//If there are enough names in the list it selects gender randomly
+            return output[1];
+                                                                      //else it selects depending on which list has remaining name
+        } else if (lastNames.get(1).isEmpty() && !lastNames.get(0).isEmpty()){
+
+            return output[0];
+        } else if(lastNames.get(0).isEmpty() && lastNames.get(1).isEmpty()){
+
+            return output[2]; //gives a null if neither of lists have names
+        }
+
+        return output[GameApp.randomInt(0,2)];
+    }
+
+    private String selectName(String gender){//0 for male and 1 for female
+
+        if(gender.equals("Male")){
+          return getNameOutput(0);
+        } else if (gender.equals("Female")) {
+          return getNameOutput(1);
+        } else return "null";
+
+    }
+    private String getNameOutput(int gender){
+        StringBuilder stb = new StringBuilder();
+
+        if(firstNames.get(gender).size() >1 ){
+            int randomFirstNameIndex = GameApp.randomInt(0,firstNames.get(gender).size()-1);
+            int randomLastNameIndex = GameApp.randomInt(0,lastNames.get(gender).size()-1);
+            stb.append(firstNames.get(gender).get(randomFirstNameIndex)).append(" ").append(lastNames.get(gender).get(randomLastNameIndex)) ;
+
+            firstNames.get(gender).remove(randomFirstNameIndex);
+            lastNames.get(gender).remove(randomLastNameIndex); //removes used up names
+
+
+            return stb.toString();
+        } else{
+
+            stb.append(firstNames.get(gender).getFirst()).append(" ").append(lastNames.get(gender).getFirst()) ;
+            firstNames.get(gender).removeFirst();
+            lastNames.get(gender).removeFirst(); //removes used up names
+            return stb.toString();
+        }
+    }
+
+
+    private float getTemperature(int sicknessLevel){
+        return switch (sicknessLevel) {
+            case 0 -> 36 + convertIntToRational(GameApp.randomInt(0, 99));
+            case 1 -> 37 + convertIntToRational(GameApp.randomInt(0, 99));
+            case 2 -> 38 + convertIntToRational(GameApp.randomInt(0, 99));
+            case 3 -> GameApp.randomInt(39, 42) + convertIntToRational(GameApp.randomInt(0, 99));
+            default -> 0;
+        };
+    }
+
+    private float convertIntToRational(int number){ //need this to get the numbers after the decimal point
+        return (float) number /100;
+    }
+
+    public void show(){
+//        for (int i = 0; i < npcList.size()-1; i++) {
+//            System.out.println(npcList.get(i).getName());
+//        }
+//        System.out.println(firstNames.get(1).size()+ " and " + lastNames.getLast().size());
+    }
+}
