@@ -41,7 +41,7 @@ public class NPCManager {
     private ArrayList<NPC> createNpcs(){
             ArrayList<NPC> output = new ArrayList<>();
 
-            for(int i = 0;i< 120;i++){
+            for(int i = 0;i < firstNames.getFirst().size()+firstNames.getLast().size();i++){ //Creates as many npcs as there are unique names
                 String gender = getRandomGender();
                 output.add(new NPC(gender,selectName(gender), getTemperature(sicknessLevel()),null,null));
             }
@@ -116,9 +116,9 @@ public class NPCManager {
     }
 
     public void show(){
-//        for (int i = 0; i < npcList.size()-1; i++) {
-//            System.out.println(npcList.get(i).getName());
-//        }
+        for (int i = 0; i < npcList.size()-1; i++) {
+            System.out.println(npcList.get(i).getName());
+        }
 //        System.out.println(firstNames.get(1).size()+ " and " + lastNames.getLast().size());
     }
 }
