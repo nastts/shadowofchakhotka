@@ -1,7 +1,8 @@
 package nl.saxion.game.ShadowOfChakhotka;
 
 import com.badlogic.gdx.Input;
-import com.badlogic.gdx.graphics.Color;
+import nl.saxion.game.ContextClasses.DrawingMenuContext;
+import nl.saxion.game.DrawingClasses.DrawMainMenu;
 import nl.saxion.gameapp.GameApp;
 import nl.saxion.gameapp.screens.ScalableGameScreen;
 
@@ -38,6 +39,7 @@ public class MainMenuScreen extends ScalableGameScreen {
     public void render(float delta) {
         super.render(delta);
 
+        //x for buttons is always the same
         start_button.x = RECTANGLE_BUTTON_X;
         settings_button.x = RECTANGLE_BUTTON_X;
         exit_button.x = RECTANGLE_BUTTON_X;
@@ -60,35 +62,9 @@ public class MainMenuScreen extends ScalableGameScreen {
             }
         }
 
-        //going to be replaced by the mouse interaction
-        if (GameApp.isKeyPressed(Input.Keys.NUM_1)){
-            GameApp.switchScreen("YourGameScreen");
-        }else if (GameApp.isKeyPressed(Input.Keys.NUM_2)){
-            GameApp.switchScreen("SettingsScreen");
-        }else if (GameApp.isKeyPressed(Input.Keys.NUM_3)){
-            GameApp.quit();
-        }
-
-        GameApp.clearScreen("black");
-
-        GameApp.enableTransparency();
-
-        GameApp.startShapeRenderingFilled();
-
-        GameApp.drawRect(start_button.x, start_button.y, start_button.width, start_button.height, "invisibleColor");
-        GameApp.drawRect(settings_button.x, settings_button.y, settings_button.width, settings_button.height, "invisibleColor");
-        GameApp.drawRect(exit_button.x, exit_button.y, exit_button.width, exit_button.height, "invisibleColor");
-
-        GameApp.endShapeRendering();
-
-        GameApp.startSpriteRendering();
-
-        GameApp.drawTextCentered("basic", "Shadow of Chakhotka", getWorldWidth()/2, getWorldHeight() - 200, "red-800");
-        GameApp.drawTextCentered("basic", "Start game", getWorldWidth()/2,  getWorldHeight() - 300, "white");
-        GameApp.drawTextCentered("basic", "Settings", getWorldWidth()/2, getWorldHeight() - 400, "white");
-        GameApp.drawTextCentered("basic", "Exit", getWorldWidth()/2, getWorldHeight() - 500, "white");
-
-        GameApp.endSpriteRendering();
+        //draw menu using drawing classes
+        DrawMainMenu DMM = new DrawMainMenu();
+        DMM.draw(new DrawingMenuContext(getWorldWidth(), getWorldHeight(), RECTANGLE_BUTTON_WIDTH, RECTANGLE_BUTTON_HEIGHT, RECTANGLE_BUTTON_X, start_button, settings_button, exit_button));
     }
 
     @Override
