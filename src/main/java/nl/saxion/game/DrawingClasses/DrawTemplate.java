@@ -1,6 +1,6 @@
 package nl.saxion.game.DrawingClasses;
 
-public class DrawManager<T> {
+public abstract class DrawTemplate<T> {
 
     public void draw(T context){
         layerOne(context);

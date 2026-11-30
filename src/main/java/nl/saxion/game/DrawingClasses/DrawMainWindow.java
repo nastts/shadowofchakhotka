@@ -4,7 +4,7 @@ package nl.saxion.game.DrawingClasses;
 import nl.saxion.game.ContextClasses.DrawingMainWindowContext;
 import nl.saxion.gameapp.GameApp;
 
-public class DrawMainWindow extends DrawManager<DrawingMainWindowContext> {
+public class DrawMainWindow extends DrawTemplate<DrawingMainWindowContext> {
     public void draw(DrawingMainWindowContext context){
         layerOne(context);
         layerTwo(context);
