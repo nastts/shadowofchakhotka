@@ -9,9 +9,9 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 public class NPCManager {
-    private ArrayList<ArrayList<String>> firstNames = new ArrayList<>(); //first array is for Male names second is for female names
-    private ArrayList<ArrayList<String>> lastNames = new ArrayList<>(); //first array is for Male names second is for female names
-    private ArrayList<NPC> npcList = new ArrayList<>();
+    private final ArrayList<ArrayList<String>> firstNames; //first array is for Male names second is for female names
+    private final ArrayList<ArrayList<String>> lastNames; //first array is for Male names second is for female names
+    private final ArrayList<NPC> npcList;
 
     public NPCManager() throws FileNotFoundException {
        this.firstNames = getNamesFromFile(new File("src/main/resources/NPC name files/First names.txt"));
@@ -25,7 +25,7 @@ public class NPCManager {
         output.add(new ArrayList<>());
         output.add(new ArrayList<>());
 
-        Scanner scr = new Scanner(inputFile).useDelimiter(",");;
+        Scanner scr = new Scanner(inputFile).useDelimiter(",");
 
         scr.nextLine();
 

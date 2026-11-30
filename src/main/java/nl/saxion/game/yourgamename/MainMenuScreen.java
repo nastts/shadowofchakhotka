@@ -3,7 +3,6 @@ package nl.saxion.game.yourgamename;
 import com.badlogic.gdx.Input;
 import nl.saxion.game.ContextClasses.DrawingMenuContext;
 import nl.saxion.game.DrawingClasses.DrawMainMenu;
-import nl.saxion.game.Objects.NPC;
 import nl.saxion.gameapp.GameApp;
 import nl.saxion.gameapp.screens.ScalableGameScreen;
 

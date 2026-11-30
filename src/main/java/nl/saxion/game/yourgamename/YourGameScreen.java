@@ -5,12 +5,11 @@ import nl.saxion.game.Managers.NPCManager;
 import nl.saxion.game.Objects.Box;
 import nl.saxion.game.ContextClasses.DrawingMainWindowContext;
 import nl.saxion.game.DrawingClasses.DrawMainWindow;
-import nl.saxion.game.Objects.NPC;
 import nl.saxion.gameapp.GameApp;
 import nl.saxion.gameapp.screens.ScalableGameScreen;
 
 import java.io.FileNotFoundException;
-import java.util.Arrays;
+
 
 
 public class YourGameScreen extends ScalableGameScreen {
