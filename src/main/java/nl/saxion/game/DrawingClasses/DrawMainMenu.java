@@ -11,11 +11,6 @@ public class DrawMainMenu extends DrawManager<DrawingMenuContext> {
     }
 
     private void layerOne(DrawingMenuContext context){
-        /*GameApp.clearScreen("black");
-        GameApp.startSpriteRendering();
-        GameApp.drawTextCentered("basic", "Start Game (press enter)", context.worldWidth/2, context.worldHeight/2, "amber-500");
-        GameApp.endSpriteRendering();*/
-
         GameApp.clearScreen("black");
 
         GameApp.enableTransparency();

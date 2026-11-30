@@ -3,14 +3,6 @@ package nl.saxion.game.ContextClasses;
 import nl.saxion.game.ShadowOfChakhotka.MainMenuButton;
 
 public  class DrawingMenuContext {
-
-    /*public float worldWidth;
-    public float worldHeight;
-    public DrawingMenuContext(float worldWidth, float worldHeight){
-        this.worldWidth = worldWidth;
-        this.worldHeight = worldHeight;
-    }*/
-
     public float worldWidth;
     public float worldHeight;
     public int rectangleButtonWidth;
