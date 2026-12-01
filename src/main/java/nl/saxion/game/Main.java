@@ -1,9 +1,9 @@
 package nl.saxion.game;
 
-import nl.saxion.game.ShadowOfChakhotka.Inspect.Inspect;
-import nl.saxion.game.ShadowOfChakhotka.YourGameScreen;
-import nl.saxion.game.ShadowOfChakhotka.MainMenuScreen;
-import nl.saxion.game.ShadowOfChakhotka.SettingsScreen;
+import nl.saxion.game.Screens.Inspect.Inspect;
+import nl.saxion.game.Screens.YourGameScreen;
+import nl.saxion.game.Screens.MainMenuScreen;
+import nl.saxion.game.Screens.SettingsScreen;
 import nl.saxion.gameapp.GameApp;
 
 import java.io.FileNotFoundException;

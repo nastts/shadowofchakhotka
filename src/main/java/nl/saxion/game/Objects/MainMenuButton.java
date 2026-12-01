@@ -1,4 +1,4 @@
-package nl.saxion.game.ShadowOfChakhotka;
+package nl.saxion.game.Objects;
 
 public class MainMenuButton {
     public float x;

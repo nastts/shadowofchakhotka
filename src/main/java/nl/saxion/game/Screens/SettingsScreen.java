@@ -1,14 +1,11 @@
-package nl.saxion.game.ShadowOfChakhotka;
+package nl.saxion.game.Screens;
 
 import com.badlogic.gdx.Input;
-import nl.saxion.game.ContextClasses.DrawingMainWindowContext;
-import nl.saxion.game.DrawingClasses.DrawMainWindow;
 import nl.saxion.gameapp.GameApp;
 import nl.saxion.gameapp.screens.ScalableGameScreen;
 
-public class YourGameScreen extends ScalableGameScreen {
-
-    public YourGameScreen() {
+public class SettingsScreen extends ScalableGameScreen {
+    public SettingsScreen() {
         super(1280, 720);
     }
 
@@ -25,8 +22,14 @@ public class YourGameScreen extends ScalableGameScreen {
             GameApp.switchScreen("MainMenuScreen");
         }
 
-        DrawMainWindow DMW = new DrawMainWindow();
-        DMW.draw(new DrawingMainWindowContext(getWorldWidth(), getWorldHeight()));
+        GameApp.clearScreen("black");
+
+        GameApp.startSpriteRendering();
+
+        GameApp.drawTextCentered("basic", "placeholder for settings", getWorldWidth()/2, getWorldHeight()/2, "white");
+        GameApp.drawTextCentered("basic", "press enter to exit", getWorldWidth()/2, getWorldHeight()/2 - 100, "white");
+
+        GameApp.endSpriteRendering();
     }
 
     @Override
