@@ -41,7 +41,7 @@ public class MainMenuScreen extends ScalableGameScreen {
 
         exit_button.width = RECTANGLE_BUTTON_WIDTH;
         exit_button.height = RECTANGLE_BUTTON_HEIGHT;
-        npcManager.show();
+        //npcManager.show();
     }
 
     @Override

@@ -3,14 +3,22 @@ package nl.saxion.game.Screens;
 import com.badlogic.gdx.Input;
 import nl.saxion.game.ContextClasses.DrawingMainWindowContext;
 import nl.saxion.game.DrawingClasses.DrawMainWindow;
+import nl.saxion.game.Managers.NPCManager;
+import nl.saxion.game.Managers.RandomColorMananger;
 import nl.saxion.game.Objects.Button;
 import nl.saxion.game.Objects.MainTable;
+import nl.saxion.game.Objects.NPC;
+import nl.saxion.game.Objects.NPCPosition;
 import nl.saxion.gameapp.GameApp;
 import nl.saxion.gameapp.screens.ScalableGameScreen;
 
+import java.awt.*;
+import java.io.FileNotFoundException;
+import java.util.concurrent.ThreadLocalRandom;
+
 public class MainWindowScreen extends ScalableGameScreen {
 
-    public MainWindowScreen() {
+    public MainWindowScreen() throws FileNotFoundException {
         super(1280, 720);
     }
 
@@ -32,6 +40,11 @@ public class MainWindowScreen extends ScalableGameScreen {
     //accept and decline buttons
     Button acceptButton = new Button();
     Button declineButton = new Button();
+
+    NPCPosition NPCPosition = new NPCPosition();
+    NPCManager npcManager = new NPCManager();
+    NPC currentNPC;
+    RandomColorMananger RCM = new RandomColorMananger();
 
     @Override
     public void show() {
@@ -79,18 +92,32 @@ public class MainWindowScreen extends ScalableGameScreen {
 
         acceptButton.height = 100;
         declineButton.height = 100;
+
+        //NPC
+        NPCPosition.x = 100;
+        NPCPosition.y = 200;
+        NPCPosition.width = 300;
+        NPCPosition.height = 400;
+        NPCPosition.color = RCM.getRandomColor();
+
+        currentNPC = npcManager.getCurrentNPC();
     }
 
     @Override
     public void render(float delta) {
         super.render(delta);
 
-        if (GameApp.isKeyPressed(Input.Keys.ENTER)){
-            GameApp.switchScreen("MainMenuScreen");
+        if (GameApp.isKeyJustPressed(Input.Keys.ENTER)){//now we can change npc only with ENTER
+            if (npcManager.changeCurrentNPCindex()){
+                NPCPosition.color = RCM.getRandomColor();
+                currentNPC = npcManager.getCurrentNPC();
+                npcManager.show();
+            }
         }
 
+        GameApp.clearScreen("black");
         DrawMainWindow DMW = new DrawMainWindow();
-        DMW.draw(new DrawingMainWindowContext(getWorldWidth(), getWorldHeight(), mainTable, bodyInspectButton, temperatureInspectButton, eyesInspectButton, acceptButton, declineButton));
+        DMW.draw(new DrawingMainWindowContext(getWorldWidth(), getWorldHeight(), mainTable, bodyInspectButton, temperatureInspectButton, eyesInspectButton, acceptButton, declineButton, NPCPosition, currentNPC));
     }
 
     @Override

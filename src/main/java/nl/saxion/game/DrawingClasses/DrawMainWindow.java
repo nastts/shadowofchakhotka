@@ -12,14 +12,21 @@ public class DrawMainWindow extends DrawTemplate<DrawingMainWindowContext> {
     }
 
     private void layerOne(DrawingMainWindowContext context){
-
+        GameApp.startShapeRenderingFilled();
+        GameApp.drawRect(context.NPPosition.x, context.NPPosition.y, context.NPPosition.width, context.NPPosition.height, context.NPPosition.color);
+        GameApp.endShapeRendering();
     }
+
+
+
     private void layerTwo(DrawingMainWindowContext context){
-        GameApp.clearScreen("black");
         GameApp.startShapeRenderingFilled();
         GameApp.drawRect(context.mainTable.x, context.mainTable.y, context.mainTable.width, context.mainTable.height, context.mainTable.color);
         GameApp.endShapeRendering();
     }
+
+
+
     private void layerThree(DrawingMainWindowContext context){
         GameApp.startShapeRenderingFilled();
         //inspect buttons

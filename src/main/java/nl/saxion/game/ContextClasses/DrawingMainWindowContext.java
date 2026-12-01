@@ -3,6 +3,7 @@ package nl.saxion.game.ContextClasses;
 import nl.saxion.game.Objects.Button;
 import nl.saxion.game.Objects.MainTable;
 import nl.saxion.game.Objects.NPC;
+import nl.saxion.game.Objects.NPCPosition;
 
 public class DrawingMainWindowContext {
     //general variables applied for all layers
@@ -22,9 +23,10 @@ public class DrawingMainWindowContext {
     public Button declineButton;
 
     //NPS
-    public NPC nps;
+    public NPCPosition NPPosition;
+    public NPC currentNPC;
 
-    public DrawingMainWindowContext(float worldWith, float worldHeight, MainTable mainTable, Button bodyInspectButton, Button temperatureInspectButton, Button eyesInspectButton, Button acceptButton, Button declineButton){
+    public DrawingMainWindowContext(float worldWith, float worldHeight, MainTable mainTable, Button bodyInspectButton, Button temperatureInspectButton, Button eyesInspectButton, Button acceptButton, Button declineButton, NPCPosition NPCPosition, NPC currentNPC){
         this.worldWith = worldWith;
         this.worldHeight = worldHeight;
 
@@ -36,5 +38,8 @@ public class DrawingMainWindowContext {
 
         this.acceptButton = acceptButton;
         this.declineButton = declineButton;
+
+        this.NPPosition = NPCPosition;
+        this.currentNPC = currentNPC;
     }
 }

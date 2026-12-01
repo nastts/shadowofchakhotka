@@ -6,17 +6,20 @@ import nl.saxion.gameapp.GameApp;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Scanner;
 
 public class NPCManager {
     private final ArrayList<ArrayList<String>> firstNames; //first array is for Male names second is for female names
     private final ArrayList<ArrayList<String>> lastNames;
     private final ArrayList<NPC> npcList;
+    private int currentNPCindex;
 
     public NPCManager() throws FileNotFoundException {
        this.firstNames = getNamesFromFile(new File("src/main/resources/NPC name files/First names.txt"));
        this.lastNames = getNamesFromFile(new File("src/main/resources/NPC name files/LastNames.txt"));
        this.npcList = createNpcs();
+       this.currentNPCindex = 0;
     }
 
     private ArrayList<ArrayList<String>> getNamesFromFile(File inputFile) throws FileNotFoundException {
@@ -131,9 +134,22 @@ public class NPCManager {
 
 
     public void show(){
-        for (int i = 0; i < npcList.size(); i++) {
+        /*for (int i = 0; i < npcList.size(); i++) {
             System.out.println(npcList.get(i).toString());
         }
-//        System.out.println(firstNames.get(1).size()+ " and " + lastNames.getLast().size());
+//        System.out.println(firstNames.get(1).size()+ " and " + lastNames.getLast().size());*/
+        System.out.println(getCurrentNPC());
+    }
+
+    public NPC getCurrentNPC(){
+        return npcList.get(currentNPCindex);
+    }
+
+    public boolean changeCurrentNPCindex(){
+        if (currentNPCindex >= npcList.size() - 1){
+            return false;
+        }
+        currentNPCindex++;
+        return true;
     }
 }
