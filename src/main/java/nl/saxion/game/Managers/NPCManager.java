@@ -132,7 +132,7 @@ public class NPCManager {
 
     public void show(){
         for (int i = 0; i < npcList.size(); i++) {
-            System.out.println(npcList.get(i).getName() + " " + i);
+            System.out.println(npcList.get(i).toString());
         }
 //        System.out.println(firstNames.get(1).size()+ " and " + lastNames.getLast().size());
     }

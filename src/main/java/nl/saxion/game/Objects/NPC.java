@@ -28,5 +28,8 @@ public class NPC {
         return gender;
     }
 
-
+    @Override
+    public String toString() {
+        return name + " " + temperature;
+    }
 }
