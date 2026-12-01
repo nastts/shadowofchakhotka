@@ -3,6 +3,7 @@ package nl.saxion.game.Screens;
 import com.badlogic.gdx.Input;
 import nl.saxion.game.ContextClasses.DrawingMainWindowContext;
 import nl.saxion.game.DrawingClasses.DrawMainWindow;
+import nl.saxion.game.Objects.Button;
 import nl.saxion.gameapp.GameApp;
 import nl.saxion.gameapp.screens.ScalableGameScreen;
 
@@ -12,10 +13,16 @@ public class MainWindowScreen extends ScalableGameScreen {
         super(1280, 720);
     }
 
-    public static final int MAIN_RECTANGLE_WIDTH = 0;
-    public static final int MAIN_RECTANGLE_HEIGHT = 0;
-    public static final float MAIN_RECTANGLE_X = 0;
-    public static final float MAIN_RECTANGLE_Y = 0;
+    public final float MAIN_RECTANGLE_WIDTH = getWorldWidth();
+    public final float MAIN_RECTANGLE_HEIGHT = (float) (getWorldHeight()/2.5);
+    public final float MAIN_RECTANGLE_X = 0;
+    public final float MAIN_RECTANGLE_Y = 0;
+
+    public String color = "red-600"; //for placeholder
+
+    Button bodyInspectButton = new Button();
+    Button temperatureInspectButton = new Button();
+    Button eyesInspectButton = new Button();
 
 
     @Override
@@ -32,7 +39,7 @@ public class MainWindowScreen extends ScalableGameScreen {
         }
 
         DrawMainWindow DMW = new DrawMainWindow();
-        DMW.draw(new DrawingMainWindowContext(getWorldWidth(), getWorldHeight(), 400, 400, 400.0F, 400.0F, "red-600"));
+        DMW.draw(new DrawingMainWindowContext(getWorldWidth(), getWorldHeight(), MAIN_RECTANGLE_WIDTH, MAIN_RECTANGLE_HEIGHT, MAIN_RECTANGLE_X, MAIN_RECTANGLE_Y, color));
     }
 
     @Override

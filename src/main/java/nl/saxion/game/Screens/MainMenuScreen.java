@@ -4,7 +4,7 @@ import com.badlogic.gdx.Input;
 import nl.saxion.game.ContextClasses.DrawingMenuContext;
 import nl.saxion.game.DrawingClasses.DrawMainMenu;
 import nl.saxion.game.Managers.NPCManager;
-import nl.saxion.game.Objects.MainMenuButton;
+import nl.saxion.game.Objects.Button;
 import nl.saxion.gameapp.GameApp;
 import nl.saxion.gameapp.screens.ScalableGameScreen;
 
@@ -19,9 +19,9 @@ public class MainMenuScreen extends ScalableGameScreen {
     public static final int RECTANGLE_BUTTON_HEIGHT = 80;
     public final float RECTANGLE_BUTTON_X = getWorldWidth()/2 - getWorldHeight()/3;
 
-    MainMenuButton start_button = new MainMenuButton();
-    MainMenuButton settings_button = new MainMenuButton();
-    MainMenuButton exit_button = new MainMenuButton();
+    Button start_button = new Button();
+    Button settings_button = new Button();
+    Button exit_button = new Button();
     NPCManager npcManager = new NPCManager();
 
     public String buttonColor = "buttonColor";
@@ -57,6 +57,10 @@ public class MainMenuScreen extends ScalableGameScreen {
         settings_button.y = getWorldHeight() - 440;
         exit_button.y = getWorldHeight() - 540;
 
+        start_button.color = buttonColor;
+        settings_button.color = buttonColor;
+        exit_button.color = buttonColor;
+
         if (GameApp.isButtonJustPressed(Input.Buttons.LEFT)){
             float mouseX = getMouseX();
             float mouseY = getMouseY();
@@ -73,7 +77,7 @@ public class MainMenuScreen extends ScalableGameScreen {
 
         //draw menu using drawing classes
         DrawMainMenu DMM = new DrawMainMenu();
-        DMM.draw(new DrawingMenuContext(getWorldWidth(), getWorldHeight(), RECTANGLE_BUTTON_WIDTH, RECTANGLE_BUTTON_HEIGHT, RECTANGLE_BUTTON_X, start_button, settings_button, exit_button, buttonColor, main_font));
+        DMM.draw(new DrawingMenuContext(getWorldWidth(), getWorldHeight(), RECTANGLE_BUTTON_WIDTH, RECTANGLE_BUTTON_HEIGHT, RECTANGLE_BUTTON_X, start_button, settings_button, exit_button,"white", main_font));
     }
 
     @Override
