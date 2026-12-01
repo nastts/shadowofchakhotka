@@ -12,15 +12,11 @@ public class DrawMainWindow extends DrawTemplate<DrawingMainWindowContext> {
     }
 
     private void layerOne(DrawingMainWindowContext context){
-
-        float boxX = context.worldWith / 2 - context.box.getWidth() / 2;
-        float boxY = context.worldHeight / 2 - context.box.getHeight() / 2;
-
-
-        GameApp.clearScreen(context.color);
-        GameApp.startShapeRenderingFilled();
-        GameApp.drawRect(boxX, boxY, context.box.getWidth(), context.box.getHeight(), context.boxColor);
-        GameApp.endShapeRendering();
+        GameApp.clearScreen("black");
+        GameApp.startSpriteRendering();
+        GameApp.drawTextCentered("basic", "placeholder for game", context.worldWith/2, context.worldHeight/2, "white");
+        GameApp.drawTextCentered("basic", "press enter to exit", context.worldWith/2, context.worldHeight/2 - 100, "white");
+        GameApp.endSpriteRendering();
     }
     private void layerTwo(DrawingMainWindowContext context){
 
