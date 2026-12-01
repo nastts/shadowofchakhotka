@@ -4,6 +4,7 @@ import com.badlogic.gdx.Input;
 import nl.saxion.game.ContextClasses.DrawingMainWindowContext;
 import nl.saxion.game.DrawingClasses.DrawMainWindow;
 import nl.saxion.game.Objects.Button;
+import nl.saxion.game.Objects.MainTable;
 import nl.saxion.gameapp.GameApp;
 import nl.saxion.gameapp.screens.ScalableGameScreen;
 
@@ -19,7 +20,9 @@ public class MainWindowScreen extends ScalableGameScreen {
     public final float MAIN_TABLE_X = 0;
     public final float MAIN_TABLE_Y = 0;
 
-    public String color = "gray-600"; //for placeholder
+    public final String MAIN_TABLE_COLOR = "gray-600"; //for placeholder
+
+    MainTable mainTable = new MainTable();
 
     //inspect buttons
     Button bodyInspectButton = new Button();
@@ -33,6 +36,13 @@ public class MainWindowScreen extends ScalableGameScreen {
     @Override
     public void show() {
         GameApp.addFont("basic", "fonts/basic.ttf", 100); //add fonts
+
+        mainTable.x = MAIN_TABLE_X;
+        mainTable.y = MAIN_TABLE_Y;
+        mainTable.width = MAIN_TABLE_WIDTH;
+        mainTable.height = MAIN_TABLE_HEIGHT;
+        mainTable.color = MAIN_TABLE_COLOR;
+
         //inspect buttons
         bodyInspectButton.x = 700;
         temperatureInspectButton.x = 900;
@@ -80,7 +90,7 @@ public class MainWindowScreen extends ScalableGameScreen {
         }
 
         DrawMainWindow DMW = new DrawMainWindow();
-        DMW.draw(new DrawingMainWindowContext(getWorldWidth(), getWorldHeight(), MAIN_TABLE_WIDTH, MAIN_TABLE_HEIGHT, MAIN_TABLE_X, MAIN_TABLE_Y, color, bodyInspectButton, temperatureInspectButton, eyesInspectButton, acceptButton, declineButton));
+        DMW.draw(new DrawingMainWindowContext(getWorldWidth(), getWorldHeight(), mainTable, bodyInspectButton, temperatureInspectButton, eyesInspectButton, acceptButton, declineButton));
     }
 
     @Override

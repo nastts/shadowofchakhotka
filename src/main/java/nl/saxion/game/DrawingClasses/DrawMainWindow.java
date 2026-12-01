@@ -17,7 +17,7 @@ public class DrawMainWindow extends DrawTemplate<DrawingMainWindowContext> {
     private void layerTwo(DrawingMainWindowContext context){
         GameApp.clearScreen("black");
         GameApp.startShapeRenderingFilled();
-        GameApp.drawRect(context.mainTableX, context.mainTableY, context.mainTableWidth, context.mainTableHeight, context.mainTableColor);
+        GameApp.drawRect(context.mainTable.x, context.mainTable.y, context.mainTable.width, context.mainTable.height, context.mainTable.color);
         GameApp.endShapeRendering();
     }
     private void layerThree(DrawingMainWindowContext context){

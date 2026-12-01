@@ -1,6 +1,7 @@
 package nl.saxion.game.ContextClasses;
 
 import nl.saxion.game.Objects.Button;
+import nl.saxion.game.Objects.MainTable;
 import nl.saxion.game.Objects.NPC;
 
 public class DrawingMainWindowContext {
@@ -9,11 +10,7 @@ public class DrawingMainWindowContext {
     public float worldHeight;
 
     //the table where will be all buttons related to inspection and other stuff
-    public float mainTableWidth;
-    public float mainTableHeight;
-    public float mainTableX;
-    public float mainTableY;
-    public String mainTableColor;
+    public MainTable mainTable;
 
     //inspect buttons
     public Button bodyInspectButton;
@@ -27,15 +24,11 @@ public class DrawingMainWindowContext {
     //NPS
     public NPC nps;
 
-    public DrawingMainWindowContext(float worldWith, float worldHeight, float mainRectangleWidth, float mainRectangleHeight, float mainRectangleX, float mainRectangleY, String mainColor, Button bodyInspectButton, Button temperatureInspectButton, Button eyesInspectButton, Button acceptButton, Button declineButton){
+    public DrawingMainWindowContext(float worldWith, float worldHeight, MainTable mainTable, Button bodyInspectButton, Button temperatureInspectButton, Button eyesInspectButton, Button acceptButton, Button declineButton){
         this.worldWith = worldWith;
         this.worldHeight = worldHeight;
 
-        this.mainTableWidth = mainRectangleWidth;
-        this.mainTableHeight = mainRectangleHeight;
-        this.mainTableX = mainRectangleX;
-        this.mainTableY = mainRectangleY;
-        this.mainTableColor = mainColor;
+        this.mainTable = mainTable;
 
         this.bodyInspectButton = bodyInspectButton;
         this.temperatureInspectButton = temperatureInspectButton;
