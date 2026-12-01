@@ -1,6 +1,7 @@
 package nl.saxion.game.ContextClasses;
 
 import nl.saxion.game.Objects.Button;
+import nl.saxion.game.Objects.NPC;
 
 public class DrawingMainWindowContext {
     //general variables applied for all layers
@@ -19,7 +20,14 @@ public class DrawingMainWindowContext {
     public Button temperatureInspectButton;
     public Button eyesInspectButton;
 
-    public DrawingMainWindowContext(float worldWith, float worldHeight, float mainRectangleWidth, float mainRectangleHeight, float mainRectangleX, float mainRectangleY, String mainColor){
+    //accept and decline buttons
+    public Button acceptButton;
+    public Button declineButton;
+
+    //NPS
+    public NPC nps;
+
+    public DrawingMainWindowContext(float worldWith, float worldHeight, float mainRectangleWidth, float mainRectangleHeight, float mainRectangleX, float mainRectangleY, String mainColor, Button bodyInspectButton, Button temperatureInspectButton, Button eyesInspectButton, Button acceptButton, Button declineButton){
         this.worldWith = worldWith;
         this.worldHeight = worldHeight;
 
@@ -28,5 +36,12 @@ public class DrawingMainWindowContext {
         this.mainTableX = mainRectangleX;
         this.mainTableY = mainRectangleY;
         this.mainTableColor = mainColor;
+
+        this.bodyInspectButton = bodyInspectButton;
+        this.temperatureInspectButton = temperatureInspectButton;
+        this.eyesInspectButton = eyesInspectButton;
+
+        this.acceptButton = acceptButton;
+        this.declineButton = declineButton;
     }
 }

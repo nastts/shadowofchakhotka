@@ -12,15 +12,25 @@ public class DrawMainWindow extends DrawTemplate<DrawingMainWindowContext> {
     }
 
     private void layerOne(DrawingMainWindowContext context){
+
+    }
+    private void layerTwo(DrawingMainWindowContext context){
         GameApp.clearScreen("black");
         GameApp.startShapeRenderingFilled();
         GameApp.drawRect(context.mainTableX, context.mainTableY, context.mainTableWidth, context.mainTableHeight, context.mainTableColor);
         GameApp.endShapeRendering();
     }
-    private void layerTwo(DrawingMainWindowContext context){
-
-    }
     private void layerThree(DrawingMainWindowContext context){
+        GameApp.startShapeRenderingFilled();
+        //inspect buttons
+        GameApp.drawRect(context.bodyInspectButton.x, context.bodyInspectButton.y, context.bodyInspectButton.width, context.bodyInspectButton.height, context.bodyInspectButton.color);
+        GameApp.drawRect(context.temperatureInspectButton.x, context.temperatureInspectButton.y, context.temperatureInspectButton.width, context.temperatureInspectButton.height, context.temperatureInspectButton.color);
+        GameApp.drawRect(context.eyesInspectButton.x, context.eyesInspectButton.y, context.eyesInspectButton.width, context.eyesInspectButton.height, context.eyesInspectButton.color);
 
+        //accept and decline buttons
+        GameApp.drawRect(context.acceptButton.x, context.acceptButton.y, context.acceptButton.width, context.acceptButton.height, context.acceptButton.color);
+        GameApp.drawRect(context.declineButton.x, context.declineButton.y, context.declineButton.width, context.declineButton.height, context.declineButton.color);
+
+        GameApp.endShapeRendering();
     }
 }
