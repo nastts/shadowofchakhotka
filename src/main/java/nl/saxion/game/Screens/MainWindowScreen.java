@@ -6,11 +6,17 @@ import nl.saxion.game.DrawingClasses.DrawMainWindow;
 import nl.saxion.gameapp.GameApp;
 import nl.saxion.gameapp.screens.ScalableGameScreen;
 
-public class YourGameScreen extends ScalableGameScreen {
+public class MainWindowScreen extends ScalableGameScreen {
 
-    public YourGameScreen() {
+    public MainWindowScreen() {
         super(1280, 720);
     }
+
+    public static final int MAIN_RECTANGLE_WIDTH = 0;
+    public static final int MAIN_RECTANGLE_HEIGHT = 0;
+    public static final float MAIN_RECTANGLE_X = 0;
+    public static final float MAIN_RECTANGLE_Y = 0;
+
 
     @Override
     public void show() {
@@ -26,7 +32,7 @@ public class YourGameScreen extends ScalableGameScreen {
         }
 
         DrawMainWindow DMW = new DrawMainWindow();
-        DMW.draw(new DrawingMainWindowContext(getWorldWidth(), getWorldHeight()));
+        DMW.draw(new DrawingMainWindowContext(getWorldWidth(), getWorldHeight(), 400, 400, 400.0F, 400.0F, "red-600"));
     }
 
     @Override

@@ -1,7 +1,7 @@
 package nl.saxion.game;
 
 import nl.saxion.game.Screens.Inspect.Inspect;
-import nl.saxion.game.Screens.YourGameScreen;
+import nl.saxion.game.Screens.MainWindowScreen;
 import nl.saxion.game.Screens.MainMenuScreen;
 import nl.saxion.game.Screens.SettingsScreen;
 import nl.saxion.gameapp.GameApp;
@@ -12,7 +12,7 @@ public class Main {
     public static void main(String[] args) throws FileNotFoundException {
         // Add screens
         GameApp.addScreen("MainMenuScreen", new MainMenuScreen());
-        GameApp.addScreen("YourGameScreen", new YourGameScreen());
+        GameApp.addScreen("YourGameScreen", new MainWindowScreen());
         GameApp.addScreen("SettingsScreen", new SettingsScreen());
 
         Inspect pon = new Inspect();
