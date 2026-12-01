@@ -1,6 +1,6 @@
 package nl.saxion.game.ContextClasses;
 
-import nl.saxion.game.ShadowOfChakhotka.MainMenuButton;
+import nl.saxion.game.Objects.MainMenuButton;
 
 public  class DrawingMenuContext {
     public float worldWidth;
