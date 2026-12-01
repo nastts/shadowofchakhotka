@@ -12,8 +12,9 @@ public  class DrawingMenuContext {
     public MainMenuButton settings_button;
     public MainMenuButton exit_button;
     public String buttonColor;
+    public String font;
 
-    public DrawingMenuContext(float worldWidth, float worldHeight, int rectangleButtonWidth, int rectangleButtonHeight, float rectangleButtonX, MainMenuButton start_button, MainMenuButton settings_button, MainMenuButton exit_button, String buttonColor){
+    public DrawingMenuContext(float worldWidth, float worldHeight, int rectangleButtonWidth, int rectangleButtonHeight, float rectangleButtonX, MainMenuButton start_button, MainMenuButton settings_button, MainMenuButton exit_button, String buttonColor, String font){
         this.worldWidth = worldWidth;
         this.worldHeight = worldHeight;
         this.rectangleButtonWidth = rectangleButtonWidth;
@@ -23,5 +24,6 @@ public  class DrawingMenuContext {
         this.settings_button = settings_button;
         this.exit_button = exit_button;
         this.buttonColor = buttonColor;
+        this.font = font;
     }
 }

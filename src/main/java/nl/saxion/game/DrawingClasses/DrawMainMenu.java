@@ -26,10 +26,10 @@ public class DrawMainMenu extends DrawTemplate<DrawingMenuContext> {
     private void layerTwo(DrawingMenuContext context){
         GameApp.startSpriteRendering();
 
-        GameApp.drawTextCentered("basic", "Shadow of Chakhotka", context.worldWidth/2, context.worldHeight - 200, "red-800");
-        GameApp.drawTextCentered("basic", "Start game", context.worldWidth/2,  context.worldHeight - 300, "white");
-        GameApp.drawTextCentered("basic", "Settings", context.worldWidth/2, context.worldHeight - 400, "white");
-        GameApp.drawTextCentered("basic", "Exit", context.worldWidth/2, context.worldHeight - 500, "white");
+        GameApp.drawTextCentered(context.font, "Shadow of Chakhotka", context.worldWidth/2, context.worldHeight - 200, "red-800");
+        GameApp.drawTextCentered(context.font, "Start game", context.worldWidth/2,  context.worldHeight - 300, "white");
+        GameApp.drawTextCentered(context.font, "Settings", context.worldWidth/2, context.worldHeight - 400, "white");
+        GameApp.drawTextCentered(context.font, "Exit", context.worldWidth/2, context.worldHeight - 500, "white");
 
         GameApp.endSpriteRendering();
     }

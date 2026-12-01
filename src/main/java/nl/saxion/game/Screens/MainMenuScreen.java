@@ -25,10 +25,11 @@ public class MainMenuScreen extends ScalableGameScreen {
     NPCManager npcManager = new NPCManager();
 
     public String buttonColor = "buttonColor";
+    public String main_font = "basic";
 
     @Override
     public void show() {
-        GameApp.addFont("basic", "fonts/basic.ttf", 100); //add fonts
+        GameApp.addFont(main_font, "fonts/basic.ttf", 100); //add fonts
 
         GameApp.addColor(buttonColor, 255, 255, 255, 0);
 
@@ -72,7 +73,7 @@ public class MainMenuScreen extends ScalableGameScreen {
 
         //draw menu using drawing classes
         DrawMainMenu DMM = new DrawMainMenu();
-        DMM.draw(new DrawingMenuContext(getWorldWidth(), getWorldHeight(), RECTANGLE_BUTTON_WIDTH, RECTANGLE_BUTTON_HEIGHT, RECTANGLE_BUTTON_X, start_button, settings_button, exit_button, buttonColor));
+        DMM.draw(new DrawingMenuContext(getWorldWidth(), getWorldHeight(), RECTANGLE_BUTTON_WIDTH, RECTANGLE_BUTTON_HEIGHT, RECTANGLE_BUTTON_X, start_button, settings_button, exit_button, buttonColor, main_font));
     }
 
     @Override
