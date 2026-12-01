@@ -3,6 +3,7 @@ package nl.saxion.game.ShadowOfChakhotka;
 import com.badlogic.gdx.Input;
 import nl.saxion.game.ContextClasses.DrawingMainWindowContext;
 import nl.saxion.game.DrawingClasses.DrawMainWindow;
+//Exapmle
 import nl.saxion.gameapp.GameApp;
 import nl.saxion.gameapp.screens.ScalableGameScreen;
 
