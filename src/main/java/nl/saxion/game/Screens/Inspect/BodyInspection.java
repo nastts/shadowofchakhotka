@@ -1,4 +1,4 @@
-package nl.saxion.game.ShadowOfChakhotka.Inspect;
+package nl.saxion.game.Screens.Inspect;
 
 public class BodyInspection extends Inspect{
     public void startBodyInspection(){

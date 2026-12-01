@@ -10,7 +10,7 @@ import java.util.Scanner;
 
 public class NPCManager {
     private final ArrayList<ArrayList<String>> firstNames; //first array is for Male names second is for female names
-    private final ArrayList<ArrayList<String>> lastNames; //first array is for Male names second is for female names
+    private final ArrayList<ArrayList<String>> lastNames;
     private final ArrayList<NPC> npcList;
 
     public NPCManager() throws FileNotFoundException {
@@ -41,15 +41,11 @@ public class NPCManager {
     private ArrayList<NPC> createNpcs(){
             ArrayList<NPC> output = new ArrayList<>();
 
-            for(int i = 0;i < firstNames.getFirst().size()+firstNames.getLast().size();i++){ //Creates as many npcs as there are unique names
+            for(int i = 0;i <= firstNames.getFirst().size()+firstNames.getLast().size();i++){ //Creates as many npcs as there are unique names
                 String gender = getRandomGender();
                 output.add(new NPC(gender,selectName(gender), getTemperature(sicknessLevel()),null,null));
             }
             return output;
-    }
-
-    private int sicknessLevel(){
-        return GameApp.randomInt(0,4);
     }
 
     private String getRandomGender(){
@@ -81,23 +77,28 @@ public class NPCManager {
     private String getNameOutput(int gender){
         StringBuilder stb = new StringBuilder();
 
-        if(firstNames.get(gender).size() >1 ){
+        if(firstNames.get(gender).size() >1 ){//random number generator breaks without this if statement
             int randomFirstNameIndex = GameApp.randomInt(0,firstNames.get(gender).size()-1);
             int randomLastNameIndex = GameApp.randomInt(0,lastNames.get(gender).size()-1);
-            stb.append(firstNames.get(gender).get(randomFirstNameIndex)).append(" ").append(lastNames.get(gender).get(randomLastNameIndex)) ;
+
+            stb.append(firstNames.get(gender).get(randomFirstNameIndex))
+                    .append(" ")
+                    .append(lastNames.get(gender).get(randomLastNameIndex)) ;
 
             firstNames.get(gender).remove(randomFirstNameIndex);
             lastNames.get(gender).remove(randomLastNameIndex); //removes used up names
 
 
-            return stb.toString();
         } else{
 
-            stb.append(firstNames.get(gender).getFirst()).append(" ").append(lastNames.get(gender).getFirst()) ;
+            stb.append(firstNames.get(gender).getFirst())
+                    .append(" ")
+                    .append(lastNames.get(gender).getFirst()) ;
+
             firstNames.get(gender).removeFirst();
             lastNames.get(gender).removeFirst(); //removes used up names
-            return stb.toString();
         }
+        return stb.toString();
     }
 
 
@@ -111,13 +112,27 @@ public class NPCManager {
         };
     }
 
+    private int sicknessLevel(){
+        int sicknessLevel = GameApp.randomInt(0,100);
+
+        if(isBetween(sicknessLevel,0,10)){ //this lets you adjust how rare each sickness level is
+            return 0;
+        } else if (isBetween(sicknessLevel,11,50)){
+            return 1;
+        } else if(isBetween(sicknessLevel,51,90)){
+            return 2;
+        } else return 3;
+    }
+
+    public static boolean isBetween(int x, int lower, int upper) {return lower <= x && x <= upper;}
     private float convertIntToRational(int number){ //need this to get the numbers after the decimal point
         return (float) number /100;
     }
 
+
     public void show(){
-        for (int i = 0; i < npcList.size()-1; i++) {
-            System.out.println(npcList.get(i).getName());
+        for (int i = 0; i < npcList.size(); i++) {
+            System.out.println(npcList.get(i).getName() + " " + i);
         }
 //        System.out.println(firstNames.get(1).size()+ " and " + lastNames.getLast().size());
     }

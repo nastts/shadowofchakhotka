@@ -1,4 +1,4 @@
-package nl.saxion.game.ShadowOfChakhotka;
+package nl.saxion.game.Screens;
 
 import com.badlogic.gdx.Input;
 import nl.saxion.gameapp.GameApp;

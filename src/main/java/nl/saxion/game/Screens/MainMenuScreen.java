@@ -1,13 +1,17 @@
-package nl.saxion.game.ShadowOfChakhotka;
+package nl.saxion.game.Screens;
 
 import com.badlogic.gdx.Input;
 import nl.saxion.game.ContextClasses.DrawingMenuContext;
 import nl.saxion.game.DrawingClasses.DrawMainMenu;
+import nl.saxion.game.Managers.NPCManager;
+import nl.saxion.game.Objects.MainMenuButton;
 import nl.saxion.gameapp.GameApp;
 import nl.saxion.gameapp.screens.ScalableGameScreen;
 
+import java.io.FileNotFoundException;
+
 public class MainMenuScreen extends ScalableGameScreen {
-    public MainMenuScreen() {
+    public MainMenuScreen() throws FileNotFoundException {
         super(1280, 720);
     }
 
@@ -18,7 +22,7 @@ public class MainMenuScreen extends ScalableGameScreen {
     MainMenuButton start_button = new MainMenuButton();
     MainMenuButton settings_button = new MainMenuButton();
     MainMenuButton exit_button = new MainMenuButton();
-
+    NPCManager npcManager = new NPCManager();
     @Override
     public void show() {
         GameApp.addFont("basic", "fonts/basic.ttf", 100); //add fonts
@@ -33,6 +37,7 @@ public class MainMenuScreen extends ScalableGameScreen {
 
         exit_button.width = RECTANGLE_BUTTON_WIDTH;
         exit_button.height = RECTANGLE_BUTTON_HEIGHT;
+        npcManager.show();
     }
 
     @Override
