@@ -8,6 +8,7 @@ public class NPC {
     private final String drawingFile;
     private final NPCBody body;
 
+
     public NPC(String gender, String name, float temperature, String drawingFile, NPCBody body){
         this.gender = gender;
         this.name = name;
