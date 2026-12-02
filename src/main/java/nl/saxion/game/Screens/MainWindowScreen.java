@@ -149,7 +149,12 @@ public class MainWindowScreen extends ScalableGameScreen {
                 if (npcManager.changeCurrentNPCindex()){
                     NPCPosition.color = helper.getRandomColor(); //color is used to show that npc is changed
                     currentNPC = npcManager.getCurrentNPC();
-                    inspect.resetInspection(); //all inspection becomes available
+
+                    bodyInspection.resetInspection();
+                    temperatureInspection.resetInspection();
+                    eyesInspection.resetInspection();
+                    //all inspection becomes available
+
                     npcManager.show();
                 }
             }else if ((mouseX >= declineButton.x && mouseX <= declineButton.x + declineButton.width) && (mouseY >= declineButton.y && mouseY <= declineButton.y + declineButton.height)){
@@ -158,7 +163,10 @@ public class MainWindowScreen extends ScalableGameScreen {
 
                     currentNPC = npcManager.getCurrentNPC();
 
-                    inspect.resetInspection(); //all inspection becomes available
+                    bodyInspection.resetInspection();
+                    temperatureInspection.resetInspection();
+                    eyesInspection.resetInspection();
+                     //all inspection becomes available
 
                     npcManager.show();
                 }
