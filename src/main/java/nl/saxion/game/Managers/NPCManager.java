@@ -6,7 +6,6 @@ import nl.saxion.gameapp.GameApp;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Scanner;
 
 public class NPCManager {
@@ -134,10 +133,6 @@ public class NPCManager {
 
 
     public void show(){
-        /*for (int i = 0; i < npcList.size(); i++) {
-            System.out.println(npcList.get(i).toString());
-        }
-//        System.out.println(firstNames.get(1).size()+ " and " + lastNames.getLast().size());*/
         System.out.println(getCurrentNPC());
     }
 

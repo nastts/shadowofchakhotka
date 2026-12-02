@@ -9,6 +9,10 @@ import nl.saxion.game.Objects.Button;
 import nl.saxion.game.Objects.MainTable;
 import nl.saxion.game.Objects.NPC;
 import nl.saxion.game.Objects.NPCPosition;
+import nl.saxion.game.Screens.Inspect.BodyInspection;
+import nl.saxion.game.Screens.Inspect.EyesInspection;
+import nl.saxion.game.Screens.Inspect.Inspect;
+import nl.saxion.game.Screens.Inspect.TemperatureInspection;
 import nl.saxion.gameapp.GameApp;
 import nl.saxion.gameapp.screens.ScalableGameScreen;
 
@@ -16,8 +20,11 @@ import java.io.FileNotFoundException;
 
 public class MainWindowScreen extends ScalableGameScreen {
 
-    public MainWindowScreen() throws FileNotFoundException {
+    public MainWindowScreen(BodyInspection bodyInspection, TemperatureInspection temperatureInspection, EyesInspection eyesInspection) throws FileNotFoundException {
         super(1280, 720);
+        this.bodyInspection = bodyInspection;
+        this.temperatureInspection = temperatureInspection;
+        this.eyesInspection = eyesInspection;
     }
 
     //main table
@@ -56,7 +63,10 @@ public class MainWindowScreen extends ScalableGameScreen {
     Helper helper = new Helper();
 
     //inspection
-    //BodyInspection bodyInspection = new BodyInspection();
+    Inspect inspect = new Inspect();
+    BodyInspection bodyInspection;
+    EyesInspection eyesInspection;
+    TemperatureInspection temperatureInspection;
 
     @Override
     public void show() {
@@ -118,14 +128,14 @@ public class MainWindowScreen extends ScalableGameScreen {
     @Override
     public void render(float delta) {
         super.render(delta);
+        GameApp.clearScreen("black");
 
-        /*if (GameApp.isKeyJustPressed(Input.Keys.ENTER)){ //now we can change npc only with ENTER
-            if (npcManager.changeCurrentNPCindex()){
-                NPCPosition.color = helper.getRandomColor(); //color is used to show that npc is changed
-                currentNPC = npcManager.getCurrentNPC();
-                npcManager.show();
-            }
-        }*/
+        GameApp.startSpriteRendering();
+        GameApp.drawTextCentered("basic", npcManager.getCurrentNPC().getName(), getWorldWidth()/2, getWorldHeight() - 200, "white");
+        GameApp.drawTextCentered("basic", npcManager.getCurrentNPC().getGender(), getWorldWidth()/2, getWorldHeight() - 300, "white");
+        GameApp.drawTextCentered("basic", String.valueOf(npcManager.getCurrentNPC().getTemperature()), getWorldWidth()/2, getWorldHeight() - 400, "white");
+
+        GameApp.endSpriteRendering();
 
         if (GameApp.isButtonJustPressed(Input.Buttons.LEFT)){
             float mouseX = getMouseX();
@@ -139,27 +149,34 @@ public class MainWindowScreen extends ScalableGameScreen {
                 if (npcManager.changeCurrentNPCindex()){
                     NPCPosition.color = helper.getRandomColor(); //color is used to show that npc is changed
                     currentNPC = npcManager.getCurrentNPC();
+                    inspect.resetInspection(); //all inspection becomes available
                     npcManager.show();
                 }
             }else if ((mouseX >= declineButton.x && mouseX <= declineButton.x + declineButton.width) && (mouseY >= declineButton.y && mouseY <= declineButton.y + declineButton.height)){
                 if (npcManager.changeCurrentNPCindex()){
                     NPCPosition.color = helper.getRandomColor(); //color is used to show that npc is changed
+
                     currentNPC = npcManager.getCurrentNPC();
+
+                    inspect.resetInspection(); //all inspection becomes available
+
                     npcManager.show();
                 }
                 //inspection buttons
             }else if ((mouseX >= bodyInspectButton.x && mouseX <= bodyInspectButton.x + bodyInspectButton.width) && (mouseY >= bodyInspectButton.y && mouseY <= bodyInspectButton.y + bodyInspectButton.height)){
-                System.out.println("body inspection is open");
-                //bodyInspection.startBodyInspection();
+                bodyInspection.startBodyInspection();
+
             }else if ((mouseX >= temperatureInspectButton.x && mouseX <= temperatureInspectButton.x + temperatureInspectButton.width) && (mouseY >= temperatureInspectButton.y && mouseY <= temperatureInspectButton.y + temperatureInspectButton.height)){
-                System.out.println("temperature inspection is open");
+                temperatureInspection.startTemperatureInspection();
+
             }else if ((mouseX >= eyesInspectButton.x && mouseX <= eyesInspectButton.x + eyesInspectButton.width) && (mouseY >= eyesInspectButton.y && mouseY <= eyesInspectButton.y + eyesInspectButton.height)){
-                System.out.println("eyes inspection is open");
+                eyesInspection.startEyesInspection();
+
             }
 
         }
 
-        GameApp.clearScreen("black");
+
         DrawMainWindow DMW = new DrawMainWindow();
         DMW.draw(new DrawingMainWindowContext(getWorldWidth(), getWorldHeight(), mainTable, bodyInspectButton, temperatureInspectButton, eyesInspectButton, acceptButton, declineButton, NPCPosition, currentNPC));
     }
