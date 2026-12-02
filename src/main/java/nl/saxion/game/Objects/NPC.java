@@ -30,11 +30,5 @@ public class NPC {
         return gender;
     }
 
-    public int getSicknessLevel() {
-        return sicknessLevel;
-    }
 
-    public void setSicknessLevel(int sicknessLevel) {
-        this.sicknessLevel = sicknessLevel;
-    }
 }
