@@ -1,3 +1,5 @@
+Ehh... 10 days? Uhh not sure comrade...
+Sorry i can barely think right now tovarish, Umm, two weeks? My arm is itching and i can't stop scratching it, maybe a doctor would give me something?
 package nl.saxion.game.ShadowOfChakhotka;
 
 import com.badlogic.gdx.Input;
