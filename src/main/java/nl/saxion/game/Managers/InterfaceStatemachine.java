@@ -1,8 +1,6 @@
-package nl.saxion.game.ShadowOfChakhotka;
+package nl.saxion.game.Managers;
 
-import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Input;
-import com.badlogic.gdx.Screen;
 import nl.saxion.gameapp.GameApp;
 
 public class InterfaceStatemachine {
