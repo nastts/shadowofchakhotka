@@ -4,13 +4,11 @@ import com.badlogic.gdx.Input;
 import nl.saxion.game.ContextClasses.DrawingMainWindowContext;
 import nl.saxion.game.DrawingClasses.DrawMainWindow;
 import nl.saxion.game.Managers.NPCManager;
-import nl.saxion.game.Managers.RandomColorMananger;
+import nl.saxion.game.Managers.Helper;
 import nl.saxion.game.Objects.Button;
 import nl.saxion.game.Objects.MainTable;
 import nl.saxion.game.Objects.NPC;
 import nl.saxion.game.Objects.NPCPosition;
-import nl.saxion.game.Screens.Inspect.BodyInspection;
-import nl.saxion.game.Screens.Inspect.Inspect;
 import nl.saxion.gameapp.GameApp;
 import nl.saxion.gameapp.screens.ScalableGameScreen;
 
@@ -55,10 +53,10 @@ public class MainWindowScreen extends ScalableGameScreen {
     NPCPosition NPCPosition = new NPCPosition();
     NPCManager npcManager = new NPCManager();
     NPC currentNPC;
-    RandomColorMananger RCM = new RandomColorMananger();
+    Helper helper = new Helper();
 
     //inspection
-    BodyInspection bodyInspection = new BodyInspection();
+    //BodyInspection bodyInspection = new BodyInspection();
 
     @Override
     public void show() {
@@ -112,7 +110,7 @@ public class MainWindowScreen extends ScalableGameScreen {
         NPCPosition.y = 200;
         NPCPosition.width = 300;
         NPCPosition.height = 400;
-        NPCPosition.color = RCM.getRandomColor();
+        NPCPosition.color = helper.getRandomColor();
 
         currentNPC = npcManager.getCurrentNPC();
     }
@@ -123,7 +121,7 @@ public class MainWindowScreen extends ScalableGameScreen {
 
         /*if (GameApp.isKeyJustPressed(Input.Keys.ENTER)){ //now we can change npc only with ENTER
             if (npcManager.changeCurrentNPCindex()){
-                NPCPosition.color = RCM.getRandomColor(); //color is used to show that npc is changed
+                NPCPosition.color = helper.getRandomColor(); //color is used to show that npc is changed
                 currentNPC = npcManager.getCurrentNPC();
                 npcManager.show();
             }
@@ -139,13 +137,13 @@ public class MainWindowScreen extends ScalableGameScreen {
             //now, there is no functionality related to sorting people to accept or decline, only changing NPCs
             if ((mouseX >= acceptButton.x && mouseX <= acceptButton.x + acceptButton.width) && (mouseY >= acceptButton.y && mouseY <= acceptButton.y + acceptButton.height)){
                 if (npcManager.changeCurrentNPCindex()){
-                    NPCPosition.color = RCM.getRandomColor(); //color is used to show that npc is changed
+                    NPCPosition.color = helper.getRandomColor(); //color is used to show that npc is changed
                     currentNPC = npcManager.getCurrentNPC();
                     npcManager.show();
                 }
             }else if ((mouseX >= declineButton.x && mouseX <= declineButton.x + declineButton.width) && (mouseY >= declineButton.y && mouseY <= declineButton.y + declineButton.height)){
                 if (npcManager.changeCurrentNPCindex()){
-                    NPCPosition.color = RCM.getRandomColor(); //color is used to show that npc is changed
+                    NPCPosition.color = helper.getRandomColor(); //color is used to show that npc is changed
                     currentNPC = npcManager.getCurrentNPC();
                     npcManager.show();
                 }
