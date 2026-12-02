@@ -1,5 +1,7 @@
 package nl.saxion.game;
 
+import nl.saxion.game.ShadowOfChakhotka.YourGameScreen;
+import nl.saxion.game.ShadowOfChakhotka.MainMenuScreen;
 import nl.saxion.game.Screens.Inspect.Inspect;
 import nl.saxion.game.Screens.YourGameScreen;
 import nl.saxion.game.Screens.MainMenuScreen;
@@ -13,9 +15,6 @@ public class Main {
         // Add screens
         GameApp.addScreen("MainMenuScreen", new MainMenuScreen());
         GameApp.addScreen("YourGameScreen", new YourGameScreen());
-        GameApp.addScreen("SettingsScreen", new SettingsScreen());
-
-        Inspect pon = new Inspect();
 
         // Start game loop and show main menu screen
         GameApp.start("Shadow Of Chakhotka", 800, 450, 60, false, "MainMenuScreen");
