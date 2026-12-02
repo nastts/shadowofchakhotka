@@ -1,5 +1,6 @@
 package nl.saxion.game;
 
+import nl.saxion.game.Screens.BodyInspectionScreen;
 import nl.saxion.game.Screens.Inspect.Inspect;
 import nl.saxion.game.Screens.MainWindowScreen;
 import nl.saxion.game.Screens.MainMenuScreen;
@@ -14,6 +15,7 @@ public class Main {
         GameApp.addScreen("MainMenuScreen", new MainMenuScreen());
         GameApp.addScreen("YourGameScreen", new MainWindowScreen());
         GameApp.addScreen("SettingsScreen", new SettingsScreen());
+        GameApp.addScreen("BodyInspectionScreen", new BodyInspectionScreen());
 
         Inspect pon = new Inspect();
 
