@@ -2,7 +2,13 @@ package nl.saxion.game.Screens.Inspect;
 
 import nl.saxion.gameapp.GameApp;
 
+import java.io.FileNotFoundException;
+
 public class BodyInspection extends Inspect{
+    public BodyInspection() throws FileNotFoundException {
+        super();
+    }
+
     public void startBodyInspection(){
         if (openInspectWindow()){
             //the main functionality:
@@ -12,12 +18,14 @@ public class BodyInspection extends Inspect{
             //idk now what we are going to place there
         }
     }
-    public void endBodyInspection(){
-        if (closeInspectWindow()){
-            //the main functionality
-            //go back to the main menu, this option becomes unavailable
-        }else{
-            //idk now what we are going to place there
-        }
+
+    @Override
+    public void render(float delta) {
+        super.render(delta);
+
+        //when there are assets, drawing class will be added, now only placeholder
+        GameApp.startSpriteRendering();
+        GameApp.drawTextCentered("basic", "Body Inspection is open", getWorldWidth()/2, getWorldHeight() - 200, "white");
+        GameApp.endSpriteRendering();
     }
 }
