@@ -3,7 +3,6 @@ package nl.saxion.game.Screens;
 import com.badlogic.gdx.Input;
 import nl.saxion.game.ContextClasses.DrawingMenuContext;
 import nl.saxion.game.DrawingClasses.DrawMainMenu;
-import nl.saxion.game.Managers.NPCManager;
 import nl.saxion.game.Objects.Button;
 import nl.saxion.gameapp.GameApp;
 import nl.saxion.gameapp.screens.ScalableGameScreen;
@@ -19,47 +18,23 @@ public class MainMenuScreen extends ScalableGameScreen {
     public static final int RECTANGLE_BUTTON_HEIGHT = 80;
     public final float RECTANGLE_BUTTON_X = getWorldWidth()/2 - getWorldHeight()/3;
 
-    Button start_button = new Button();
-    Button settings_button = new Button();
-    Button exit_button = new Button();
-    NPCManager npcManager = new NPCManager();
-
     public String buttonColor = "buttonColor";
     public String main_font = "basic";
+
+    Button start_button = new Button(RECTANGLE_BUTTON_X, getWorldHeight() - 340, RECTANGLE_BUTTON_WIDTH, RECTANGLE_BUTTON_HEIGHT, buttonColor);
+    Button settings_button = new Button(RECTANGLE_BUTTON_X, getWorldHeight() - 440, RECTANGLE_BUTTON_WIDTH, RECTANGLE_BUTTON_HEIGHT, buttonColor);
+    Button exit_button = new Button(RECTANGLE_BUTTON_X, getWorldHeight() - 540, RECTANGLE_BUTTON_WIDTH, RECTANGLE_BUTTON_HEIGHT, buttonColor);
 
     @Override
     public void show() {
         GameApp.addFont(main_font, "fonts/basic.ttf", 100); //add fonts
 
         GameApp.addColor(buttonColor, 255, 255, 255, 0);
-
-        start_button.width = RECTANGLE_BUTTON_WIDTH;
-        start_button.height = RECTANGLE_BUTTON_HEIGHT;
-
-        settings_button.width = RECTANGLE_BUTTON_WIDTH;
-        settings_button.height = RECTANGLE_BUTTON_HEIGHT;
-
-        exit_button.width = RECTANGLE_BUTTON_WIDTH;
-        exit_button.height = RECTANGLE_BUTTON_HEIGHT;
-        //npcManager.show();
     }
 
     @Override
     public void render(float delta) {
         super.render(delta);
-
-        //x for buttons is always the same
-        start_button.x = RECTANGLE_BUTTON_X;
-        settings_button.x = RECTANGLE_BUTTON_X;
-        exit_button.x = RECTANGLE_BUTTON_X;
-
-        start_button.y = getWorldHeight() - 340;
-        settings_button.y = getWorldHeight() - 440;
-        exit_button.y = getWorldHeight() - 540;
-
-        start_button.color = buttonColor;
-        settings_button.color = buttonColor;
-        exit_button.color = buttonColor;
 
         if (GameApp.isButtonJustPressed(Input.Buttons.LEFT)){
             float mouseX = getMouseX();
