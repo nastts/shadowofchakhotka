@@ -6,4 +6,12 @@ public class Button {
     public float width;
     public float height;
     public String color;
+
+    public Button(float x, float y, float width, float height, String color){
+        this.x = x;
+        this.y = y;
+        this.width = width;
+        this.height = height;
+        this.color = color;
+    }
 }
