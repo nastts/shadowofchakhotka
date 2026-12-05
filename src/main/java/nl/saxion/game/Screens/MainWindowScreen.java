@@ -138,7 +138,7 @@ public class MainWindowScreen extends ScalableGameScreen {
         }
 
 
-        DrawMainWindow DMW = new DrawMainWindow();
+        DrawMainWindow DMW = new DrawMainWindow(bodyInspection, temperatureInspection, eyesInspection);
         DMW.draw(new DrawingMainWindowContext(getWorldWidth(), getWorldHeight(), mainTable, bodyInspectButton, temperatureInspectButton, eyesInspectButton, acceptButton, declineButton, NPCPosition, currentNPC));
     }
 
