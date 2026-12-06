@@ -18,12 +18,12 @@ public class DrawMainWindow extends DrawTemplate<DrawingMainWindowContext> {
 
     }
     public void draw(DrawingMainWindowContext context){
-        layerOne(context);
-        layerTwo(context);
-        layerThree(context);
+        NPCLayer(context);
+        tableLayer(context);
+        buttonLayer(context);
     }
 
-    private void layerOne(DrawingMainWindowContext context){
+    private void NPCLayer(DrawingMainWindowContext context){
         GameApp.startShapeRenderingFilled();
         GameApp.drawRect(context.NPPosition.x, context.NPPosition.y, context.NPPosition.width, context.NPPosition.height, context.NPPosition.color);
         GameApp.endShapeRendering();
@@ -31,15 +31,13 @@ public class DrawMainWindow extends DrawTemplate<DrawingMainWindowContext> {
 
 
 
-    private void layerTwo(DrawingMainWindowContext context){
+    private void tableLayer(DrawingMainWindowContext context){
         GameApp.startShapeRenderingFilled();
         GameApp.drawRect(context.mainTable.x, context.mainTable.y, context.mainTable.width, context.mainTable.height, context.mainTable.color);
         GameApp.endShapeRendering();
     }
 
-
-
-    private void layerThree(DrawingMainWindowContext context){
+    private void buttonLayer(DrawingMainWindowContext context){
         GameApp.startShapeRenderingFilled();
         //inspect buttons
         if (!bodyInspection.isUsed){

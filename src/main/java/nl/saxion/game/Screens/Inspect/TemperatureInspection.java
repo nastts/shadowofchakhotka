@@ -10,9 +10,7 @@ public class TemperatureInspection extends Inspect{
 
     public void startTemperatureInspection(){
         if (openInspectWindow()){
-            //the main functionality:
-            //show the temperature of a person or change the window to the inspection
-            GameApp.switchScreen("TemperatureInspectionScreen");
+            GameApp.switchScreen("TemperatureInspectionScreen"); //outdated
         }else{
             //idk now what we are going to place there
         }
@@ -23,8 +21,8 @@ public class TemperatureInspection extends Inspect{
         super.render(delta);
 
         //when there are assets, drawing class will be added, now only placeholder
-        GameApp.startSpriteRendering();
+        /*GameApp.startSpriteRendering();
         GameApp.drawTextCentered("basic", "Temperature Inspection is open", getWorldWidth()/2, getWorldHeight() - 200, "white");
-        GameApp.endSpriteRendering();
+        GameApp.endSpriteRendering();*/
     }
 }
