@@ -18,7 +18,7 @@ public class EyesInspection extends Inspect{
         }
     }
 
-    @Override
+    /*@Override
     public void render(float delta) {
         super.render(delta);
 
@@ -26,5 +26,5 @@ public class EyesInspection extends Inspect{
         GameApp.startSpriteRendering();
         GameApp.drawTextCentered("basic", "Eyes Inspection is open", getWorldWidth()/2, getWorldHeight() - 200, "white");
         GameApp.endSpriteRendering();
-    }
+    }*/
 }

@@ -22,8 +22,8 @@ public class Main {
         GameApp.addScreen("YourGameScreen", new MainWindowScreen(bodyInspection, temperatureInspection, eyesInspection));
         GameApp.addScreen("SettingsScreen", new SettingsScreen());
         GameApp.addScreen("BodyInspectionScreen", bodyInspection);
-        GameApp.addScreen("TemperatureInspectionScreen", temperatureInspection);
-        GameApp.addScreen("EyesInspectionScreen", eyesInspection);
+        /*GameApp.addScreen("TemperatureInspectionScreen", temperatureInspection);
+        GameApp.addScreen("EyesInspectionScreen", eyesInspection);*/
 
         // Start game loop and show main menu screen
         GameApp.start("Shadow Of Chakhotka", 800, 450, 60, false, "MainMenuScreen");

@@ -2,14 +2,8 @@ package nl.saxion.game.Screens.Inspect;
 
 import com.badlogic.gdx.Input;
 import nl.saxion.gameapp.GameApp;
-import nl.saxion.gameapp.screens.ScalableGameScreen;
 
-import java.io.FileNotFoundException;
-
-public class Inspect extends ScalableGameScreen {
-    public Inspect() throws FileNotFoundException {
-        super(1280, 720);
-    }
+public class Inspect {
 
     public boolean isUsed;
     public boolean isOpen;
@@ -24,7 +18,6 @@ public class Inspect extends ScalableGameScreen {
         if (!isUsed && !isOpen){
             //open window of the inspection
             isOpen = true;
-            isUsed = true;
             return true;
         }else{
             //idk change the button to show unavailability
@@ -36,6 +29,7 @@ public class Inspect extends ScalableGameScreen {
         if (isOpen){
             //open window
             isOpen = false;
+            isUsed = false;
             return true;
         }else{
             //idk change the button to show unavailability
@@ -53,7 +47,7 @@ public class Inspect extends ScalableGameScreen {
         }
     }
 
-    @Override
+    /*@Override
     public void show() {
         GameApp.addFont("basic", "fonts/basic.ttf", 100); //font placeholder
     }
@@ -86,6 +80,6 @@ public class Inspect extends ScalableGameScreen {
     public void hide() {
         GameApp.disposeFont("basic");
 
-    }
+    }*/
 }
 

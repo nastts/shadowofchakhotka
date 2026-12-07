@@ -4,7 +4,7 @@ import nl.saxion.gameapp.GameApp;
 
 import java.io.FileNotFoundException;
 
-public class BodyInspection extends Inspect{
+public class BodyInspection extends BodyInspectionScreen{
     public BodyInspection() throws FileNotFoundException {
         super();
     }

@@ -1,28 +1,21 @@
 package nl.saxion.game.Screens.Inspect;
 
-import nl.saxion.gameapp.GameApp;
-
-import java.io.FileNotFoundException;
+import nl.saxion.game.ContextClasses.DrawingTemperatureInspectionContext;
+import nl.saxion.game.DrawingClasses.DrawTemperatureInspection;
+import nl.saxion.game.Managers.NPCManager;
+import static nl.saxion.gameapp.GameApp.getWorldHeight;
+import static nl.saxion.gameapp.GameApp.getWorldWidth;
 
 public class TemperatureInspection extends Inspect{
-    public TemperatureInspection() throws FileNotFoundException {
-    }
 
-    public void startTemperatureInspection(){
-        if (openInspectWindow()){
-            GameApp.switchScreen("TemperatureInspectionScreen"); //outdated
-        }else{
-            //idk now what we are going to place there
+    public boolean isShowed = false;
+    public boolean isUsed = false;
+
+    public void startTemperatureInspection(NPCManager npcManager, float temperatureInspectButtonX, float temperatureInspectButtonY){
+        if (!isUsed){
+            isShowed = true;
+            DrawTemperatureInspection DTI = new DrawTemperatureInspection();
+            DTI.draw(new DrawingTemperatureInspectionContext(getWorldWidth(), getWorldHeight(), "basic", String.valueOf(npcManager.getCurrentNPC().getTemperature()), temperatureInspectButtonX, temperatureInspectButtonY,"yellow-300"));
         }
-    }
-
-    @Override
-    public void render(float delta) {
-        super.render(delta);
-
-        //when there are assets, drawing class will be added, now only placeholder
-        /*GameApp.startSpriteRendering();
-        GameApp.drawTextCentered("basic", "Temperature Inspection is open", getWorldWidth()/2, getWorldHeight() - 200, "white");
-        GameApp.endSpriteRendering();*/
     }
 }
