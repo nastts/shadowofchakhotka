@@ -1,7 +1,6 @@
 package nl.saxion.game.ContextClasses;
 
-import nl.saxion.game.Objects.Button;
-import nl.saxion.game.Objects.MainTable;
+import nl.saxion.game.Objects.Rectangle;
 import nl.saxion.game.Objects.NPC;
 import nl.saxion.game.Objects.NPCPosition;
 
@@ -11,33 +10,33 @@ public class DrawingMainWindowContext {
     public float worldHeight;
 
     //the table where will be all buttons related to inspection and other stuff
-    public MainTable mainTable;
+    public Rectangle mainTable;
 
     //inspect buttons
-    public Button bodyInspectButton;
-    public Button temperatureInspectButton;
-    public Button eyesInspectButton;
+    public Rectangle bodyInspectRectangle;
+    public Rectangle temperatureInspectRectangle;
+    public Rectangle eyesInspectRectangle;
 
     //accept and decline buttons
-    public Button acceptButton;
-    public Button declineButton;
+    public Rectangle acceptRectangle;
+    public Rectangle declineRectangle;
 
     //NPS
     public NPCPosition NPPosition;
     public NPC currentNPC;
 
-    public DrawingMainWindowContext(float worldWith, float worldHeight, MainTable mainTable, Button bodyInspectButton, Button temperatureInspectButton, Button eyesInspectButton, Button acceptButton, Button declineButton, NPCPosition NPCPosition, NPC currentNPC){
+    public DrawingMainWindowContext(float worldWith, float worldHeight, Rectangle mainTable, Rectangle bodyInspectRectangle, Rectangle temperatureInspectRectangle, Rectangle eyesInspectRectangle, Rectangle acceptRectangle, Rectangle declineRectangle, NPCPosition NPCPosition, NPC currentNPC){
         this.worldWith = worldWith;
         this.worldHeight = worldHeight;
 
         this.mainTable = mainTable;
 
-        this.bodyInspectButton = bodyInspectButton;
-        this.temperatureInspectButton = temperatureInspectButton;
-        this.eyesInspectButton = eyesInspectButton;
+        this.bodyInspectRectangle = bodyInspectRectangle;
+        this.temperatureInspectRectangle = temperatureInspectRectangle;
+        this.eyesInspectRectangle = eyesInspectRectangle;
 
-        this.acceptButton = acceptButton;
-        this.declineButton = declineButton;
+        this.acceptRectangle = acceptRectangle;
+        this.declineRectangle = declineRectangle;
 
         this.NPPosition = NPCPosition;
         this.currentNPC = currentNPC;

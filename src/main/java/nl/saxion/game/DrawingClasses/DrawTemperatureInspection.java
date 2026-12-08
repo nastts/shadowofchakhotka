@@ -19,7 +19,7 @@ public class DrawTemperatureInspection extends DrawTemplate<DrawingMenuContext>{
     }
     private void buttonLayer(DrawingTemperatureInspectionContext context){
         GameApp.startShapeRenderingFilled();
-        GameApp.drawRect(context.temperatureInspectButton.x, context.temperatureInspectButton.y, context.temperatureInspectButton.width, context.temperatureInspectButton.height, context.temperatureInspectButton.color);
+        GameApp.drawRect(context.temperatureInspectRectangle.x, context.temperatureInspectRectangle.y, context.temperatureInspectRectangle.width, context.temperatureInspectRectangle.height, context.temperatureInspectRectangle.color);
         GameApp.endShapeRendering();
     }
     private void layerThree(DrawingTemperatureInspectionContext context){

@@ -41,18 +41,18 @@ public class DrawMainWindow extends DrawTemplate<DrawingMainWindowContext> {
         GameApp.startShapeRenderingFilled();
         //inspect buttons
         if (!bodyInspection.isUsed){
-            GameApp.drawRect(context.bodyInspectButton.x, context.bodyInspectButton.y, context.bodyInspectButton.width, context.bodyInspectButton.height, context.bodyInspectButton.color);
+            GameApp.drawRect(context.bodyInspectRectangle.x, context.bodyInspectRectangle.y, context.bodyInspectRectangle.width, context.bodyInspectRectangle.height, context.bodyInspectRectangle.color);
         }
         if (!temperatureInspection.isUsed){
-            GameApp.drawRect(context.temperatureInspectButton.x, context.temperatureInspectButton.y, context.temperatureInspectButton.width, context.temperatureInspectButton.height, context.temperatureInspectButton.color);
+            GameApp.drawRect(context.temperatureInspectRectangle.x, context.temperatureInspectRectangle.y, context.temperatureInspectRectangle.width, context.temperatureInspectRectangle.height, context.temperatureInspectRectangle.color);
         }
         if (!eyesInspection.isUsed){
-            GameApp.drawRect(context.eyesInspectButton.x, context.eyesInspectButton.y, context.eyesInspectButton.width, context.eyesInspectButton.height, context.eyesInspectButton.color);
+            GameApp.drawRect(context.eyesInspectRectangle.x, context.eyesInspectRectangle.y, context.eyesInspectRectangle.width, context.eyesInspectRectangle.height, context.eyesInspectRectangle.color);
         }
 
         //accept and decline buttons
-        GameApp.drawRect(context.acceptButton.x, context.acceptButton.y, context.acceptButton.width, context.acceptButton.height, context.acceptButton.color);
-        GameApp.drawRect(context.declineButton.x, context.declineButton.y, context.declineButton.width, context.declineButton.height, context.declineButton.color);
+        GameApp.drawRect(context.acceptRectangle.x, context.acceptRectangle.y, context.acceptRectangle.width, context.acceptRectangle.height, context.acceptRectangle.color);
+        GameApp.drawRect(context.declineRectangle.x, context.declineRectangle.y, context.declineRectangle.width, context.declineRectangle.height, context.declineRectangle.color);
 
         GameApp.endShapeRendering();
     }

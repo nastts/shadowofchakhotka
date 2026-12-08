@@ -1,6 +1,6 @@
 package nl.saxion.game.ContextClasses;
 
-import nl.saxion.game.Objects.Button;
+import nl.saxion.game.Objects.Rectangle;
 
 public class DrawingTemperatureInspectionContext {
     public float worldWith;
@@ -13,9 +13,9 @@ public class DrawingTemperatureInspectionContext {
     public String color;
 
     //temperature button
-    public Button temperatureInspectButton;
+    public Rectangle temperatureInspectRectangle;
 
-    public DrawingTemperatureInspectionContext(float worldWith, float worldHeight, String font, String text, float x, float y, String color, Button temperatureInspectButton){
+    public DrawingTemperatureInspectionContext(float worldWith, float worldHeight, String font, String text, float x, float y, String color, Rectangle temperatureInspectRectangle){
         this.worldWith = worldWith;
         this.worldHeight = worldHeight;
         this.font = font;
@@ -23,6 +23,6 @@ public class DrawingTemperatureInspectionContext {
         this.x = x;
         this.y = y;
         this.color = color;
-        this.temperatureInspectButton = temperatureInspectButton;
+        this.temperatureInspectRectangle = temperatureInspectRectangle;
     }
 }
