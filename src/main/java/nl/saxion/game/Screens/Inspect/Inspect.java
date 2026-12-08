@@ -7,17 +7,23 @@ import nl.saxion.gameapp.screens.ScalableGameScreen;
 import java.io.FileNotFoundException;
 
 public class Inspect extends ScalableGameScreen {
+
     public Inspect() throws FileNotFoundException {
         super(1280, 720);
     }
 
-    public boolean isUsed;
-    public boolean isOpen;
+    public final float INSPECTION_BUTTON_X = 100;
+    public final float INSPECTION_BUTTON_Y = 100;
+    public final float INSPECTION_BUTTON_SIZE = 100;
+    public final String INSPECTION_BUTTON_COLOR = "sky-500";
+    public final String FONT = "basic";
 
-    //the function is called when a new person comes and it resets all inspects
+    public boolean isUsed = false;
+    public boolean isOpen = false;
+
     public void resetInspection(){
-            isUsed = false;
-            isOpen = false;
+        isUsed = false;
+        isOpen = false;
     }
 
     public boolean openInspectWindow(){
@@ -27,7 +33,6 @@ public class Inspect extends ScalableGameScreen {
             isUsed = true;
             return true;
         }else{
-            //idk change the button to show unavailability
             return false;
         }
     }
@@ -38,24 +43,19 @@ public class Inspect extends ScalableGameScreen {
             isOpen = false;
             return true;
         }else{
-            //idk change the button to show unavailability
             return false;
         }
     }
 
     public void endInspection(){
         if (closeInspectWindow()){
-            //the main functionality
             //go back to the main menu, this option becomes unavailable
             GameApp.switchScreen("YourGameScreen");
-        }else{
-            //idk now what we are going to place there
         }
     }
-
     @Override
     public void show() {
-        GameApp.addFont("basic", "fonts/basic.ttf", 100); //font placeholder
+
     }
 
     @Override
@@ -82,9 +82,10 @@ public class Inspect extends ScalableGameScreen {
         GameApp.endShapeRendering();
     }
 
+
+
     @Override
     public void hide() {
-        GameApp.disposeFont("basic");
 
     }
 }

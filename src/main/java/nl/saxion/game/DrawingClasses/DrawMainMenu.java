@@ -17,9 +17,9 @@ public class DrawMainMenu extends DrawTemplate<DrawingMenuContext> {
 
         GameApp.startShapeRenderingFilled();
 
-        GameApp.drawRect(context.start_button.x, context.start_button.y, context.start_button.width, context.start_button.height, context.start_button.color);
-        GameApp.drawRect(context.settings_button.x, context.settings_button.y, context.settings_button.width, context.settings_button.height, context.settings_button.color);
-        GameApp.drawRect(context.exit_button.x, context.exit_button.y, context.exit_button.width, context.exit_button.height, context.exit_button.color);
+        GameApp.drawRect(context.startButton.x, context.startButton.y, context.startButton.width, context.startButton.height, context.startButton.color);
+        GameApp.drawRect(context.settingsButton.x, context.settingsButton.y, context.settingsButton.width, context.settingsButton.height, context.settingsButton.color);
+        GameApp.drawRect(context.exitButton.x, context.exitButton.y, context.exitButton.width, context.exitButton.height, context.exitButton.color);
 
         GameApp.endShapeRendering();
     }

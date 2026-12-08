@@ -2,16 +2,28 @@ package nl.saxion.game.DrawingClasses;
 
 
 import nl.saxion.game.ContextClasses.DrawingMainWindowContext;
+import nl.saxion.game.Screens.Inspect.BodyInspection;
+import nl.saxion.game.Screens.Inspect.EyesInspection;
+import nl.saxion.game.Screens.Inspect.TemperatureInspection;
 import nl.saxion.gameapp.GameApp;
 
 public class DrawMainWindow extends DrawTemplate<DrawingMainWindowContext> {
+    BodyInspection bodyInspection;
+    TemperatureInspection temperatureInspection;
+    EyesInspection eyesInspection;
+    public DrawMainWindow(BodyInspection bodyInspection, TemperatureInspection temperatureInspection, EyesInspection eyesInspection){
+        this.bodyInspection = bodyInspection;
+        this.temperatureInspection = temperatureInspection;
+        this.eyesInspection = eyesInspection;
+
+    }
     public void draw(DrawingMainWindowContext context){
-        layerOne(context);
-        layerTwo(context);
-        layerThree(context);
+        NPCLayer(context);
+        tableLayer(context);
+        buttonLayer(context);
     }
 
-    private void layerOne(DrawingMainWindowContext context){
+    private void NPCLayer(DrawingMainWindowContext context){
         GameApp.startShapeRenderingFilled();
         GameApp.drawRect(context.NPPosition.x, context.NPPosition.y, context.NPPosition.width, context.NPPosition.height, context.NPPosition.color);
         GameApp.endShapeRendering();
@@ -19,20 +31,24 @@ public class DrawMainWindow extends DrawTemplate<DrawingMainWindowContext> {
 
 
 
-    private void layerTwo(DrawingMainWindowContext context){
+    private void tableLayer(DrawingMainWindowContext context){
         GameApp.startShapeRenderingFilled();
         GameApp.drawRect(context.mainTable.x, context.mainTable.y, context.mainTable.width, context.mainTable.height, context.mainTable.color);
         GameApp.endShapeRendering();
     }
 
-
-
-    private void layerThree(DrawingMainWindowContext context){
+    private void buttonLayer(DrawingMainWindowContext context){
         GameApp.startShapeRenderingFilled();
         //inspect buttons
-        GameApp.drawRect(context.bodyInspectButton.x, context.bodyInspectButton.y, context.bodyInspectButton.width, context.bodyInspectButton.height, context.bodyInspectButton.color);
-        GameApp.drawRect(context.temperatureInspectButton.x, context.temperatureInspectButton.y, context.temperatureInspectButton.width, context.temperatureInspectButton.height, context.temperatureInspectButton.color);
-        GameApp.drawRect(context.eyesInspectButton.x, context.eyesInspectButton.y, context.eyesInspectButton.width, context.eyesInspectButton.height, context.eyesInspectButton.color);
+        if (!bodyInspection.isUsed){
+            GameApp.drawRect(context.bodyInspectButton.x, context.bodyInspectButton.y, context.bodyInspectButton.width, context.bodyInspectButton.height, context.bodyInspectButton.color);
+        }
+        if (!temperatureInspection.isUsed){
+            GameApp.drawRect(context.temperatureInspectButton.x, context.temperatureInspectButton.y, context.temperatureInspectButton.width, context.temperatureInspectButton.height, context.temperatureInspectButton.color);
+        }
+        if (!eyesInspection.isUsed){
+            GameApp.drawRect(context.eyesInspectButton.x, context.eyesInspectButton.y, context.eyesInspectButton.width, context.eyesInspectButton.height, context.eyesInspectButton.color);
+        }
 
         //accept and decline buttons
         GameApp.drawRect(context.acceptButton.x, context.acceptButton.y, context.acceptButton.width, context.acceptButton.height, context.acceptButton.color);

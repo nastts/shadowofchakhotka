@@ -3,7 +3,7 @@ package nl.saxion.game.Screens;
 import com.badlogic.gdx.Input;
 import nl.saxion.game.ContextClasses.DrawingMenuContext;
 import nl.saxion.game.DrawingClasses.DrawMainMenu;
-import nl.saxion.game.Objects.Button;
+import nl.saxion.game.Objects.Rectangle;
 import nl.saxion.gameapp.GameApp;
 import nl.saxion.gameapp.screens.ScalableGameScreen;
 
@@ -21,9 +21,9 @@ public class MainMenuScreen extends ScalableGameScreen {
     public String buttonColor = "buttonColor";
     public String main_font = "basic";
 
-    Button start_button = new Button(RECTANGLE_BUTTON_X, getWorldHeight() - 340, RECTANGLE_BUTTON_WIDTH, RECTANGLE_BUTTON_HEIGHT, buttonColor);
-    Button settings_button = new Button(RECTANGLE_BUTTON_X, getWorldHeight() - 440, RECTANGLE_BUTTON_WIDTH, RECTANGLE_BUTTON_HEIGHT, buttonColor);
-    Button exit_button = new Button(RECTANGLE_BUTTON_X, getWorldHeight() - 540, RECTANGLE_BUTTON_WIDTH, RECTANGLE_BUTTON_HEIGHT, buttonColor);
+    Rectangle startButton = new Rectangle(RECTANGLE_BUTTON_X, getWorldHeight() - 340, RECTANGLE_BUTTON_WIDTH, RECTANGLE_BUTTON_HEIGHT, buttonColor);
+    Rectangle settingsButton = new Rectangle(RECTANGLE_BUTTON_X, getWorldHeight() - 440, RECTANGLE_BUTTON_WIDTH, RECTANGLE_BUTTON_HEIGHT, buttonColor);
+    Rectangle exitButton = new Rectangle(RECTANGLE_BUTTON_X, getWorldHeight() - 540, RECTANGLE_BUTTON_WIDTH, RECTANGLE_BUTTON_HEIGHT, buttonColor);
 
     @Override
     public void show() {
@@ -41,18 +41,18 @@ public class MainMenuScreen extends ScalableGameScreen {
             float mouseY = getMouseY();
 
             //check click on start game button
-            if ((mouseX >= start_button.x && mouseX <= start_button.x + start_button.width) && (mouseY >= start_button.y && mouseY <= start_button.y + start_button.height)){
+            if ((mouseX >= startButton.x && mouseX <= startButton.x + startButton.width) && (mouseY >= startButton.y && mouseY <= startButton.y + startButton.height)){
                 GameApp.switchScreen("YourGameScreen");
-            }else if ((mouseX >= settings_button.x && mouseX <= settings_button.x + settings_button.width) && (mouseY >= settings_button.y && mouseY <= settings_button.y + settings_button.height)){
+            }else if ((mouseX >= settingsButton.x && mouseX <= settingsButton.x + settingsButton.width) && (mouseY >= settingsButton.y && mouseY <= settingsButton.y + settingsButton.height)){
                 GameApp.switchScreen("SettingsScreen");
-            }else if ((mouseX >= exit_button.x && mouseX <= exit_button.x + exit_button.width) && (mouseY >= exit_button.y && mouseY <= exit_button.y + exit_button.height)){
+            }else if ((mouseX >= exitButton.x && mouseX <= exitButton.x + exitButton.width) && (mouseY >= exitButton.y && mouseY <= exitButton.y + exitButton.height)){
                 GameApp.quit();
             }
         }
 
         //draw menu using drawing classes
         DrawMainMenu DMM = new DrawMainMenu();
-        DMM.draw(new DrawingMenuContext(getWorldWidth(), getWorldHeight(), RECTANGLE_BUTTON_WIDTH, RECTANGLE_BUTTON_HEIGHT, RECTANGLE_BUTTON_X, start_button, settings_button, exit_button,"white", main_font));
+        DMM.draw(new DrawingMenuContext(getWorldWidth(), getWorldHeight(), RECTANGLE_BUTTON_WIDTH, RECTANGLE_BUTTON_HEIGHT, RECTANGLE_BUTTON_X, startButton, settingsButton, exitButton,"white", main_font));
     }
 
     @Override

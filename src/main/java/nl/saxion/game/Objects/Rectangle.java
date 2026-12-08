@@ -1,13 +1,14 @@
 package nl.saxion.game.Objects;
 
-public class MainTable {
-    public float width;
-    public float height;
+public class Rectangle {
     public float x;
     public float y;
+    public float width;
+    public float height;
     public String color;
+    public String filePath;
 
-    public MainTable(float x, float y, float width, float height, String color){
+    public Rectangle(float x, float y, float width, float height, String color){
         this.x = x;
         this.y = y;
         this.width = width;
