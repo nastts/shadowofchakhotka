@@ -13,30 +13,30 @@ public class DrawingMainWindowContext {
     public Rectangle mainTable;
 
     //inspect buttons
-    public Rectangle bodyInspectRectangle;
-    public Rectangle temperatureInspectRectangle;
-    public Rectangle eyesInspectRectangle;
+    public Rectangle bodyInspectButton;
+    public Rectangle temperatureInspectButton;
+    public Rectangle eyesInspectButton;
 
     //accept and decline buttons
-    public Rectangle acceptRectangle;
-    public Rectangle declineRectangle;
+    public Rectangle acceptButton;
+    public Rectangle declineButton;
 
     //NPS
     public NPCPosition NPPosition;
     public NPC currentNPC;
 
-    public DrawingMainWindowContext(float worldWith, float worldHeight, Rectangle mainTable, Rectangle bodyInspectRectangle, Rectangle temperatureInspectRectangle, Rectangle eyesInspectRectangle, Rectangle acceptRectangle, Rectangle declineRectangle, NPCPosition NPCPosition, NPC currentNPC){
+    public DrawingMainWindowContext(float worldWith, float worldHeight, Rectangle mainTable, Rectangle bodyInspectButton, Rectangle temperatureInspectButton, Rectangle eyesInspectButton, Rectangle acceptButton, Rectangle declineButton, NPCPosition NPCPosition, NPC currentNPC){
         this.worldWith = worldWith;
         this.worldHeight = worldHeight;
 
         this.mainTable = mainTable;
 
-        this.bodyInspectRectangle = bodyInspectRectangle;
-        this.temperatureInspectRectangle = temperatureInspectRectangle;
-        this.eyesInspectRectangle = eyesInspectRectangle;
+        this.bodyInspectButton = bodyInspectButton;
+        this.temperatureInspectButton = temperatureInspectButton;
+        this.eyesInspectButton = eyesInspectButton;
 
-        this.acceptRectangle = acceptRectangle;
-        this.declineRectangle = declineRectangle;
+        this.acceptButton = acceptButton;
+        this.declineButton = declineButton;
 
         this.NPPosition = NPCPosition;
         this.currentNPC = currentNPC;

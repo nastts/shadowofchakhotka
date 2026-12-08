@@ -8,21 +8,21 @@ public  class DrawingMenuContext {
     public int buttonWidth;
     public int buttonHeight;
     public float rectangleButtonX;
-    public Rectangle start_rectangle;
-    public Rectangle settings_rectangle;
-    public Rectangle exit_rectangle;
+    public Rectangle startButton;
+    public Rectangle settingsButton;
+    public Rectangle exitButton;
     public String color;
     public String font;
 
-    public DrawingMenuContext(float worldWidth, float worldHeight, int rectangleButtonWidth, int buttonHeight, float rectangleButtonX, Rectangle start_rectangle, Rectangle settings_rectangle, Rectangle exit_rectangle, String color, String font){
+    public DrawingMenuContext(float worldWidth, float worldHeight, int rectangleButtonWidth, int buttonHeight, float rectangleButtonX, Rectangle startButton, Rectangle settingsButton, Rectangle exitButton, String color, String font){
         this.worldWidth = worldWidth;
         this.worldHeight = worldHeight;
         this.buttonWidth = rectangleButtonWidth;
         this.buttonHeight = buttonHeight;
         this.rectangleButtonX = rectangleButtonX;
-        this.start_rectangle = start_rectangle;
-        this.settings_rectangle = settings_rectangle;
-        this.exit_rectangle = exit_rectangle;
+        this.startButton = startButton;
+        this.settingsButton = settingsButton;
+        this.exitButton = exitButton;
         this.color = color;
         this.font = font;
     }

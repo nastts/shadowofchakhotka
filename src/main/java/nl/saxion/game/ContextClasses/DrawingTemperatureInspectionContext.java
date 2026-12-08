@@ -13,9 +13,9 @@ public class DrawingTemperatureInspectionContext {
     public String color;
 
     //temperature button
-    public Rectangle temperatureInspectRectangle;
+    public Rectangle temperatureInspectButton;
 
-    public DrawingTemperatureInspectionContext(float worldWith, float worldHeight, String font, String text, float x, float y, String color, Rectangle temperatureInspectRectangle){
+    public DrawingTemperatureInspectionContext(float worldWith, float worldHeight, String font, String text, float x, float y, String color, Rectangle temperatureInspectButton){
         this.worldWith = worldWith;
         this.worldHeight = worldHeight;
         this.font = font;
@@ -23,6 +23,6 @@ public class DrawingTemperatureInspectionContext {
         this.x = x;
         this.y = y;
         this.color = color;
-        this.temperatureInspectRectangle = temperatureInspectRectangle;
+        this.temperatureInspectButton = temperatureInspectButton;
     }
 }
