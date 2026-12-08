@@ -123,6 +123,8 @@ public class MainWindowScreen extends ScalableGameScreen {
                     currentNPC = npcManager.getCurrentNPC();
 
                     bodyInspection.resetInspection();
+                    temperatureInspection.resetInspection();
+                    eyesInspection.resetInspection();
 
                     npcManager.show();
                 }
@@ -132,17 +134,23 @@ public class MainWindowScreen extends ScalableGameScreen {
                     currentNPC = npcManager.getCurrentNPC();
 
                     bodyInspection.resetInspection();
+                    temperatureInspection.resetInspection();
+                    eyesInspection.resetInspection();
 
                     npcManager.show();
                 }
                 //inspection buttons
             } else if ((mouseX >= bodyInspectButton.x && mouseX <= bodyInspectButton.x + bodyInspectButton.width) && (mouseY >= bodyInspectButton.y && mouseY <= bodyInspectButton.y + bodyInspectButton.height)) {
                 bodyInspection.startBodyInspection();
+            }else if ((mouseX >= temperatureInspectButton.x && mouseX <= temperatureInspectButton.x + temperatureInspectButton.width) && (mouseY >= temperatureInspectButton.y && mouseY <= temperatureInspectButton.y + temperatureInspectButton.height)) {
+                temperatureInspection.startTemperatureInspection();
+            }else if ((mouseX >= eyesInspectButton.x && mouseX <= eyesInspectButton.x + eyesInspectButton.width) && (mouseY >= eyesInspectButton.y && mouseY <= eyesInspectButton.y + eyesInspectButton.height)) {
+                eyesInspection.startEyesInspection();
             }
         }
 
         //for temperature and eyes
-        if (GameApp.isButtonPressed(Input.Buttons.LEFT)) {
+        /*if (GameApp.isButtonPressed(Input.Buttons.LEFT)) {
             if ((mouseX >= temperatureInspectButton.x && mouseX <= temperatureInspectButton.x + temperatureInspectButton.width) && (mouseY >= temperatureInspectButton.y && mouseY <= temperatureInspectButton.y + temperatureInspectButton.height)) {
                 temperatureInspectButton.x = mouseX - temperatureInspectButton.width / 2;
                 temperatureInspectButton.y = mouseY - temperatureInspectButton.height / 2;
@@ -164,7 +172,7 @@ public class MainWindowScreen extends ScalableGameScreen {
             eyesInspectButton.x = EYES_BUTTON_X;
             eyesInspectButton.y = BUTTON_Y;
             NPCPosition.color = NPC_COLOR;
-        }
+        }*/
     }
 
 
