@@ -4,7 +4,6 @@ import com.badlogic.gdx.Input;
 import nl.saxion.game.ContextClasses.DrawingMainWindowContext;
 import nl.saxion.game.DrawingClasses.DrawMainWindow;
 import nl.saxion.game.Managers.NPCManager;
-import nl.saxion.game.Managers.Helper;
 import nl.saxion.game.Objects.Button;
 import nl.saxion.game.Objects.MainTable;
 import nl.saxion.game.Objects.NPC;
@@ -47,7 +46,8 @@ public class MainWindowScreen extends ScalableGameScreen {
     public final float BUTTON_SIZE = 100;
     public final String BUTTON_INSPECTION_COLOR = "sky-500";
     public final String BUTTON_INSPECTION_COLOR_HOVERED = "blue-600";
-    //Helper helper = new Helper();
+
+    public final String NPC_COLOR = "orange-100";
 
     //main table
     MainTable mainTable = new MainTable(MAIN_TABLE_X, MAIN_TABLE_Y, MAIN_TABLE_WIDTH, MAIN_TABLE_HEIGHT, MAIN_TABLE_COLOR);
@@ -66,6 +66,7 @@ public class MainWindowScreen extends ScalableGameScreen {
     NPCManager npcManager = new NPCManager();
     NPC currentNPC;
 
+
     //inspection
     BodyInspection bodyInspection;
     EyesInspection eyesInspection;
@@ -76,7 +77,7 @@ public class MainWindowScreen extends ScalableGameScreen {
         GameApp.addFont("basic", "fonts/basic.ttf", 100); //add fonts
 
         currentNPC = npcManager.getCurrentNPC();
-        NPCPosition.color = "orange-100";
+        NPCPosition.color = NPC_COLOR;
 
     }
 
@@ -122,8 +123,6 @@ public class MainWindowScreen extends ScalableGameScreen {
                     currentNPC = npcManager.getCurrentNPC();
 
                     bodyInspection.resetInspection();
-                    temperatureInspection.resetInspection();
-                    eyesInspection.resetInspection();
 
                     npcManager.show();
                 }
@@ -133,8 +132,6 @@ public class MainWindowScreen extends ScalableGameScreen {
                     currentNPC = npcManager.getCurrentNPC();
 
                     bodyInspection.resetInspection();
-                    temperatureInspection.resetInspection();
-                    eyesInspection.resetInspection();
 
                     npcManager.show();
                 }
@@ -149,20 +146,24 @@ public class MainWindowScreen extends ScalableGameScreen {
             if ((mouseX >= temperatureInspectButton.x && mouseX <= temperatureInspectButton.x + temperatureInspectButton.width) && (mouseY >= temperatureInspectButton.y && mouseY <= temperatureInspectButton.y + temperatureInspectButton.height)) {
                 temperatureInspectButton.x = mouseX - temperatureInspectButton.width / 2;
                 temperatureInspectButton.y = mouseY - temperatureInspectButton.height / 2;
-                if (temperatureInspectButton.y > getWorldHeight()/1.5){
-                    temperatureInspection.startTemperatureInspection(npcManager, temperatureInspectButton.x + temperatureInspectButton.width / 2 ,temperatureInspectButton.y + temperatureInspectButton.height / 2);
-
+                if (temperatureInspectButton.y > getWorldHeight()/1.5) {
+                    temperatureInspection.startTemperatureInspection(npcManager, temperatureInspectButton.x + temperatureInspectButton.width / 2, temperatureInspectButton.y + temperatureInspectButton.height / 2);
                 }
-            } else if ((mouseX >= eyesInspectButton.x && mouseX <= eyesInspectButton.x + eyesInspectButton.width) && (mouseY >= eyesInspectButton.y && mouseY <= eyesInspectButton.y + eyesInspectButton.height)) {
+            }
+            if ((mouseX >= eyesInspectButton.x && mouseX <= eyesInspectButton.x + eyesInspectButton.width) && (mouseY >= eyesInspectButton.y && mouseY <= eyesInspectButton.y + eyesInspectButton.height)) {
                 eyesInspectButton.x = mouseX - eyesInspectButton.width / 2;
                 eyesInspectButton.y = mouseY - eyesInspectButton.height / 2;
+                if (eyesInspectButton.y > getWorldHeight()/1.5){
+                    eyesInspection.startEyesInspection(NPCPosition);
+                }
             }
-        } else {
+        }else {
             temperatureInspectButton.x = TEMPERATURE_BUTTON_X;
             temperatureInspectButton.y = BUTTON_Y;
 
             eyesInspectButton.x = EYES_BUTTON_X;
             eyesInspectButton.y = BUTTON_Y;
+            NPCPosition.color = NPC_COLOR;
         }
     }
 
