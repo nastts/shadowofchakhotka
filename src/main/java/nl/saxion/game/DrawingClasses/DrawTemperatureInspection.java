@@ -5,19 +5,22 @@ import nl.saxion.game.ContextClasses.DrawingMenuContext;
 import nl.saxion.gameapp.GameApp;
 
 public class DrawTemperatureInspection extends DrawTemplate<DrawingMenuContext>{
-    public void draw(DrawingTemperatureInspectionContext context){
-        layerOne(context);
-        layerTwo(context);
-        layerThree(context);
+    public void drawTemperature(DrawingTemperatureInspectionContext context){
+        temperatureTextLayer(context);
+    }
+    public void drawButton(DrawingTemperatureInspectionContext context){
+        buttonLayer(context);
     }
 
-    private void layerOne(DrawingTemperatureInspectionContext context){
+    private void temperatureTextLayer(DrawingTemperatureInspectionContext context){
         GameApp.startSpriteRendering();
         GameApp.drawTextCentered(context.font, context.text, context.x, context.y, context.color);
         GameApp.endSpriteRendering();
     }
-    private void layerTwo(DrawingTemperatureInspectionContext context){
-
+    private void buttonLayer(DrawingTemperatureInspectionContext context){
+        GameApp.startShapeRenderingFilled();
+        GameApp.drawRect(context.temperatureInspectButton.x, context.temperatureInspectButton.y, context.temperatureInspectButton.width, context.temperatureInspectButton.height, context.temperatureInspectButton.color);
+        GameApp.endShapeRendering();
     }
     private void layerThree(DrawingTemperatureInspectionContext context){
 

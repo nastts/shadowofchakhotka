@@ -94,9 +94,8 @@ public class MainWindowScreen extends ScalableGameScreen {
         GameApp.startSpriteRendering();
         GameApp.drawTextCentered("basic", npcManager.getCurrentNPC().getName(), getWorldWidth()/2, getWorldHeight() - 200, "white");
         GameApp.drawTextCentered("basic", npcManager.getCurrentNPC().getGender(), getWorldWidth()/2, getWorldHeight() - 300, "white");
-        //GameApp.drawTextCentered("basic", String.valueOf(npcManager.getCurrentNPC().getTemperature()), getWorldWidth()/2, getWorldHeight() - 400, "white");
-
         GameApp.endSpriteRendering();
+
         //check if the cursor is hovering
         if ((mouseX >= bodyInspectButton.x && mouseX <= bodyInspectButton.x + bodyInspectButton.width) && (mouseY >= bodyInspectButton.y && mouseY <= bodyInspectButton.y + bodyInspectButton.height)) {
             bodyInspectButton.color = BUTTON_INSPECTION_COLOR_HOVERED;
@@ -143,36 +142,11 @@ public class MainWindowScreen extends ScalableGameScreen {
             } else if ((mouseX >= bodyInspectButton.x && mouseX <= bodyInspectButton.x + bodyInspectButton.width) && (mouseY >= bodyInspectButton.y && mouseY <= bodyInspectButton.y + bodyInspectButton.height)) {
                 bodyInspection.startBodyInspection();
             }else if ((mouseX >= temperatureInspectButton.x && mouseX <= temperatureInspectButton.x + temperatureInspectButton.width) && (mouseY >= temperatureInspectButton.y && mouseY <= temperatureInspectButton.y + temperatureInspectButton.height)) {
-                temperatureInspection.startTemperatureInspection();
+                temperatureInspection.startTemperatureInspection(npcManager);
             }else if ((mouseX >= eyesInspectButton.x && mouseX <= eyesInspectButton.x + eyesInspectButton.width) && (mouseY >= eyesInspectButton.y && mouseY <= eyesInspectButton.y + eyesInspectButton.height)) {
                 eyesInspection.startEyesInspection();
             }
         }
-
-        //for temperature and eyes
-        /*if (GameApp.isButtonPressed(Input.Buttons.LEFT)) {
-            if ((mouseX >= temperatureInspectButton.x && mouseX <= temperatureInspectButton.x + temperatureInspectButton.width) && (mouseY >= temperatureInspectButton.y && mouseY <= temperatureInspectButton.y + temperatureInspectButton.height)) {
-                temperatureInspectButton.x = mouseX - temperatureInspectButton.width / 2;
-                temperatureInspectButton.y = mouseY - temperatureInspectButton.height / 2;
-                if (temperatureInspectButton.y > getWorldHeight()/1.5) {
-                    temperatureInspection.startTemperatureInspection(npcManager, temperatureInspectButton.x + temperatureInspectButton.width / 2, temperatureInspectButton.y + temperatureInspectButton.height / 2);
-                }
-            }
-            if ((mouseX >= eyesInspectButton.x && mouseX <= eyesInspectButton.x + eyesInspectButton.width) && (mouseY >= eyesInspectButton.y && mouseY <= eyesInspectButton.y + eyesInspectButton.height)) {
-                eyesInspectButton.x = mouseX - eyesInspectButton.width / 2;
-                eyesInspectButton.y = mouseY - eyesInspectButton.height / 2;
-                if (eyesInspectButton.y > getWorldHeight()/1.5){
-                    eyesInspection.startEyesInspection(NPCPosition);
-                }
-            }
-        }else {
-            temperatureInspectButton.x = TEMPERATURE_BUTTON_X;
-            temperatureInspectButton.y = BUTTON_Y;
-
-            eyesInspectButton.x = EYES_BUTTON_X;
-            eyesInspectButton.y = BUTTON_Y;
-            NPCPosition.color = NPC_COLOR;
-        }*/
     }
 
 

@@ -7,9 +7,17 @@ import nl.saxion.gameapp.screens.ScalableGameScreen;
 import java.io.FileNotFoundException;
 
 public class Inspect extends ScalableGameScreen {
+
     public Inspect() throws FileNotFoundException {
         super(1280, 720);
     }
+
+    public final float INSPECTION_BUTTON_X = 100;
+    public final float INSPECTION_BUTTON_Y = 100;
+    public final float INSPECTION_BUTTON_SIZE = 100;
+    public final String INSPECTION_BUTTON_COLOR = "sky-500";
+    public final String FONT = "basic";
+
     public boolean isUsed = false;
     public boolean isOpen = false;
 
@@ -33,7 +41,6 @@ public class Inspect extends ScalableGameScreen {
         if (isOpen){
             //open window
             isOpen = false;
-            isUsed = true;
             return true;
         }else{
             return false;
