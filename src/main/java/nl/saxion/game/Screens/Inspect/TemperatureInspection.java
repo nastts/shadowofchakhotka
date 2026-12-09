@@ -13,21 +13,27 @@ public class TemperatureInspection extends Inspect{
     public TemperatureInspection() throws FileNotFoundException {
         super();
     }
+
+    //timer
+    private float elapsedTime = 0f;
+    private final float spawnInterval = 2f;
+
     //objects
     Rectangle temperatureInspectButton = new Rectangle(INSPECTION_BUTTON_X, INSPECTION_BUTTON_Y, INSPECTION_BUTTON_SIZE, INSPECTION_BUTTON_SIZE, INSPECTION_BUTTON_COLOR);
     NPCManager npcManager;
 
     //variables to change and display temperature
     String currentTemperature = "0.0";
+    String waitTemperature = "...";
     float temperatureX = temperatureInspectButton.x + temperatureInspectButton.width / 2;
     float temperatureY = temperatureInspectButton.y + temperatureInspectButton.height / 2;
 
     //drawing temperature context
     DrawTemperatureInspection DTI = new DrawTemperatureInspection();
     DrawingTemperatureInspectionContext DTIC = new DrawingTemperatureInspectionContext(
-            getWorldWidth(),
-            getWorldHeight(),
-            "basic",
+            WORLD_WIDTH,
+            WORLD_HEIGHT,
+            FONT,
             currentTemperature,
             temperatureX,
             temperatureY,
@@ -51,12 +57,12 @@ public class TemperatureInspection extends Inspect{
 
         DTI.drawButton(
                 new DrawingTemperatureInspectionContext(
-                        getWorldWidth(),
-                        getWorldHeight(),
-                        "basic",
+                        WORLD_WIDTH,
+                        WORLD_HEIGHT,
+                        FONT,
                         currentTemperature,
-                        getWorldWidth()/2,
-                        getWorldHeight() - 200,
+                        INSPECTION_BUTTON_X,
+                        INSPECTION_BUTTON_Y,
                         "white", temperatureInspectButton
                 )
         );
@@ -72,12 +78,15 @@ public class TemperatureInspection extends Inspect{
                 DTIC.x = temperatureInspectButton.x + temperatureInspectButton.width / 2;
                 DTIC.y = temperatureInspectButton.y + temperatureInspectButton.height / 2;
 
-                if (temperatureInspectButton.y > getWorldHeight()/2) {
+                DTIC.text = waitTemperature;
+                elapsedTime += delta;
+
+                if (elapsedTime >= spawnInterval){
                     DTIC.text = String.valueOf(npcManager.getCurrentNPC().getTemperature());
                 }
             }
         }else {
-            //changing back
+            //changing back everything
             temperatureInspectButton.x = INSPECTION_BUTTON_X;
             temperatureInspectButton.y = INSPECTION_BUTTON_Y;
             DTIC.x = temperatureInspectButton.x + temperatureInspectButton.width / 2;

@@ -11,7 +11,8 @@ public class Inspect extends ScalableGameScreen {
     public Inspect() throws FileNotFoundException {
         super(1280, 720);
     }
-
+    public final float WORLD_WIDTH = getWorldWidth();
+    public final float WORLD_HEIGHT = getWorldHeight();
     public final float INSPECTION_BUTTON_X = 100;
     public final float INSPECTION_BUTTON_Y = 100;
     public final float INSPECTION_BUTTON_SIZE = 100;
