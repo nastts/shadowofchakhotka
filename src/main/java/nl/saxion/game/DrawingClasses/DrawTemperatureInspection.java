@@ -22,7 +22,4 @@ public class DrawTemperatureInspection extends DrawTemplate<DrawingMenuContext>{
         GameApp.drawRect(context.temperatureInspectButton.x, context.temperatureInspectButton.y, context.temperatureInspectButton.width, context.temperatureInspectButton.height, context.temperatureInspectButton.color);
         GameApp.endShapeRendering();
     }
-    private void layerThree(DrawingTemperatureInspectionContext context){
-
-    }
 }

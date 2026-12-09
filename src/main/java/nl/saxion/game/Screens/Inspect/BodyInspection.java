@@ -11,7 +11,6 @@ public class BodyInspection extends Inspect {
 
     public void startBodyInspection(){
         if (openInspectWindow()){
-            //the main functionality:
             //show the body of a person or change the window to the inspection
             GameApp.switchScreen("BodyInspectionScreen");
         }else{
@@ -25,7 +24,7 @@ public class BodyInspection extends Inspect {
 
         //when there are assets, drawing class will be added, now only placeholder
         GameApp.startSpriteRendering();
-        GameApp.drawTextCentered("basic", "Body Inspection is open", getWorldWidth()/2, getWorldHeight() - 200, "white");
+        GameApp.drawTextCentered("basic", "Body inspection is open", getWorldWidth()/2, getWorldHeight() - 200, "white");
         GameApp.endSpriteRendering();
     }
 }
