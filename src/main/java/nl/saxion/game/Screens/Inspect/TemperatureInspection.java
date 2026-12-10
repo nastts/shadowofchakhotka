@@ -24,7 +24,7 @@ public class TemperatureInspection extends Inspect{
 
     //variables to change and display temperature
     String currentTemperature = "0.0";
-    String waitTemperature = "...";
+    String temperatureForWaiting = "...";
     float temperatureX = temperatureInspectButton.x + temperatureInspectButton.width / 2;
     float temperatureY = temperatureInspectButton.y + temperatureInspectButton.height / 2;
 
@@ -78,7 +78,7 @@ public class TemperatureInspection extends Inspect{
                 DTIC.x = temperatureInspectButton.x + temperatureInspectButton.width / 2;
                 DTIC.y = temperatureInspectButton.y + temperatureInspectButton.height / 2;
 
-                DTIC.text = waitTemperature;
+                DTIC.text = temperatureForWaiting;
                 elapsedTime += delta;
 
                 if (elapsedTime >= spawnInterval){

@@ -1,6 +1,10 @@
 package nl.saxion.game.Screens.Inspect;
 
-import nl.saxion.game.Objects.NPCPosition;
+import com.badlogic.gdx.Input;
+import nl.saxion.game.ContextClasses.DrawingEyesInspectionContext;
+import nl.saxion.game.DrawingClasses.DrawEyeInspection;
+import nl.saxion.game.Managers.NPCManager;
+import nl.saxion.game.Objects.Rectangle;
 import nl.saxion.gameapp.GameApp;
 
 import java.io.FileNotFoundException;
@@ -10,22 +14,53 @@ public class EyesInspection extends Inspect{
         super();
     }
 
+    public final float INSPECTION_BUTTON_LIGHT_X = 200;
+    public final float INSPECTION_BUTTON_LIGHT_Y = 100;
+    public final float INSPECTION_BUTTON_LIGHT_SIZE = 100;
 
-    public void startEyesInspection(){
+    NPCManager npcManager;
+    Rectangle eyeInspectionButton = new Rectangle(INSPECTION_BUTTON_X, INSPECTION_BUTTON_Y, INSPECTION_BUTTON_SIZE, INSPECTION_BUTTON_SIZE, INSPECTION_BUTTON_COLOR);
+    Rectangle eyeInspectionLight = new Rectangle(INSPECTION_BUTTON_LIGHT_X, INSPECTION_BUTTON_LIGHT_Y, INSPECTION_BUTTON_LIGHT_SIZE, INSPECTION_BUTTON_LIGHT_SIZE, "yellow-300");
+
+    DrawEyeInspection DEI = new DrawEyeInspection();
+    DrawingEyesInspectionContext DEIC = new DrawingEyesInspectionContext(WORLD_WIDTH, WORLD_HEIGHT, eyeInspectionButton, eyeInspectionLight);
+
+
+
+    public void startEyesInspection(NPCManager npcManager){
+        this.npcManager = npcManager;
         if (openInspectWindow()){
-            //show the body of a person or change the window to the inspection
             GameApp.switchScreen("EyesInspectionScreen");
         }
     }
-
 
     @Override
     public void render(float delta) {
         super.render(delta);
 
-        //when there are assets, drawing class will be added, now only placeholder
-        GameApp.startSpriteRendering();
-        GameApp.drawTextCentered("basic", "eye inspection is open", getWorldWidth()/2, getWorldHeight() - 200, "white");
-        GameApp.endSpriteRendering();
+
+        float mouseX = getMouseX();
+        float mouseY = getMouseY();
+
+
+        DEI.drawButton(DEIC);
+
+        if (GameApp.isButtonPressed(Input.Buttons.LEFT)) {
+            if ((mouseX >= eyeInspectionButton.x && mouseX <= eyeInspectionButton.x + eyeInspectionButton.width) && (mouseY >= eyeInspectionButton.y && mouseY <= eyeInspectionButton.y + eyeInspectionButton.height)) {
+
+                DEI.drawLight(DEIC);
+
+                //change button coordinates
+                eyeInspectionButton.x = mouseX - eyeInspectionButton.width / 2;
+                eyeInspectionButton.y = mouseY - eyeInspectionButton.height / 2;
+
+                eyeInspectionLight.x = eyeInspectionButton.x + eyeInspectionButton.width;
+                eyeInspectionLight.y = eyeInspectionButton.y;
+            }
+        }else{
+            //changing back
+            eyeInspectionButton.x = INSPECTION_BUTTON_X;
+            eyeInspectionButton.y = INSPECTION_BUTTON_Y;
+        }
     }
 }
