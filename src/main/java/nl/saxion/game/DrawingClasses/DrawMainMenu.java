@@ -7,7 +7,6 @@ public class DrawMainMenu extends DrawTemplate<DrawingMenuContext> {
   public void draw(DrawingMenuContext context){
         layerOne(context);
         layerTwo(context);
-        layerThree(context);
     }
 
     private void layerOne(DrawingMenuContext context){
@@ -32,8 +31,5 @@ public class DrawMainMenu extends DrawTemplate<DrawingMenuContext> {
         GameApp.drawTextCentered(context.font, "Exit", context.worldWidth/2, context.worldHeight - 500, "white");
 
         GameApp.endSpriteRendering();
-    }
-    private void layerThree(DrawingMenuContext context){
-
     }
 }
