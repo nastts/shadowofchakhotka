@@ -12,6 +12,9 @@ public class Inspect extends ScalableGameScreen {
         super(1280, 720);
     }
 
+    //timer
+    public float elapsedTime = 0f;
+    public final float spawnInterval = 3f;
 
     public final float WORLD_WIDTH = getWorldWidth();
     public final float WORLD_HEIGHT = getWorldHeight();
@@ -27,6 +30,7 @@ public class Inspect extends ScalableGameScreen {
     public void resetInspection(){
         isUsed = false;
         isOpen = false;
+        elapsedTime = 0f;
     }
 
     public boolean openInspectWindow(){

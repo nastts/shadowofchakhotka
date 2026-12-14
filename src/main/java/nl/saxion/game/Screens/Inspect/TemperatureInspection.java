@@ -14,17 +14,14 @@ public class TemperatureInspection extends Inspect{
         super();
     }
 
-    //timer
-    private float elapsedTime = 0f;
-    private final float spawnInterval = 2f;
-
     //objects
     Rectangle temperatureInspectButton = new Rectangle(INSPECTION_BUTTON_X, INSPECTION_BUTTON_Y, INSPECTION_BUTTON_SIZE, INSPECTION_BUTTON_SIZE, INSPECTION_BUTTON_COLOR);
     NPCManager npcManager;
 
     //variables to change and display temperature
     String currentTemperature = "0.0";
-    String temperatureForWaiting = "...";
+    String temperatureForWaitingDots = "...";
+    String temperatureForWaitingNothing = "";
     float temperatureX = temperatureInspectButton.x + temperatureInspectButton.width / 2;
     float temperatureY = temperatureInspectButton.y + temperatureInspectButton.height / 2;
 
@@ -78,20 +75,25 @@ public class TemperatureInspection extends Inspect{
                 DTIC.x = temperatureInspectButton.x + temperatureInspectButton.width / 2;
                 DTIC.y = temperatureInspectButton.y + temperatureInspectButton.height / 2;
 
-                DTIC.text = temperatureForWaiting;
                 elapsedTime += delta;
+                System.out.println(elapsedTime);
 
                 if (elapsedTime >= spawnInterval){
                     DTIC.text = String.valueOf(npcManager.getCurrentNPC().getTemperature());
+                }else if (elapsedTime % 2f < 1f){
+                    DTIC.text = temperatureForWaitingNothing;
+                }else{
+                    DTIC.text = temperatureForWaitingDots;
                 }
             }
         }else {
-            //changing back everything
+            //changing everything back
             temperatureInspectButton.x = INSPECTION_BUTTON_X;
             temperatureInspectButton.y = INSPECTION_BUTTON_Y;
             DTIC.x = temperatureInspectButton.x + temperatureInspectButton.width / 2;
             DTIC.y = temperatureInspectButton.y + temperatureInspectButton.height / 2;
             DTIC.text = currentTemperature;
+            elapsedTime = 0f;
         }
     }
 
