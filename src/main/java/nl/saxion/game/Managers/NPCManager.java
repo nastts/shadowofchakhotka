@@ -158,13 +158,5 @@ public class NPCManager {
         }
         return npcList.get(currentIndex);
     }
-
-    public NPC nextNpc() {
-        if (npcList == null || npcList.isEmpty()) {
-            return null;
-        }
-        currentIndex++;
-        return getCurrentNpc();
-    }
-
 }
+

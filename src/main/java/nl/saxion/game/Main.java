@@ -6,8 +6,6 @@ import nl.saxion.game.Screens.Inspect.TemperatureInspection;
 import nl.saxion.game.Screens.MainWindowScreen;
 import nl.saxion.game.Screens.MainMenuScreen;
 import nl.saxion.game.Screens.SettingsScreen;
-import nl.saxion.game.ShadowOfChakhotka.YourGameScreen;
-import nl.saxion.game.ShadowOfChakhotka.MainMenuScreen;
 import nl.saxion.gameapp.GameApp;
 
 import java.io.FileNotFoundException;
