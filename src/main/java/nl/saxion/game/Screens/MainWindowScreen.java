@@ -143,7 +143,7 @@ public class MainWindowScreen extends ScalableGameScreen {
             }else if ((mouseX >= temperatureInspectButton.x && mouseX <= temperatureInspectButton.x + temperatureInspectButton.width) && (mouseY >= temperatureInspectButton.y && mouseY <= temperatureInspectButton.y + temperatureInspectButton.height)) {
                 temperatureInspection.startTemperatureInspection(npcManager);
             }else if ((mouseX >= eyesInspectButton.x && mouseX <= eyesInspectButton.x + eyesInspectButton.width) && (mouseY >= eyesInspectButton.y && mouseY <= eyesInspectButton.y + eyesInspectButton.height)) {
-                eyesInspection.startEyesInspection();
+                eyesInspection.startEyesInspection(npcManager);
             }
         }
     }
