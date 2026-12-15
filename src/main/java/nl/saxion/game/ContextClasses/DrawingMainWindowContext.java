@@ -9,6 +9,7 @@ public class DrawingMainWindowContext {
     public float worldWith;
     public float worldHeight;
 
+    public Rectangle background;
     //the table where will be all buttons related to inspection and other stuff
     public Rectangle mainTable;
 
@@ -25,9 +26,11 @@ public class DrawingMainWindowContext {
     public NPCPosition NPPosition;
     public NPC currentNPC;
 
-    public DrawingMainWindowContext(float worldWith, float worldHeight, Rectangle mainTable, Rectangle bodyInspectButton, Rectangle temperatureInspectButton, Rectangle eyesInspectButton, Rectangle acceptButton, Rectangle declineButton, NPCPosition NPCPosition, NPC currentNPC){
+    public DrawingMainWindowContext(float worldWith, float worldHeight, Rectangle background, Rectangle mainTable, Rectangle bodyInspectButton, Rectangle temperatureInspectButton, Rectangle eyesInspectButton, Rectangle acceptButton, Rectangle declineButton, NPCPosition NPCPosition, NPC currentNPC){
         this.worldWith = worldWith;
         this.worldHeight = worldHeight;
+
+        this.background = background;
 
         this.mainTable = mainTable;
 

@@ -19,8 +19,8 @@ public class EyesInspection extends Inspect{
     public final float INSPECTION_BUTTON_LIGHT_SIZE = 100;
 
     NPCManager npcManager;
-    Rectangle eyeInspectionButton = new Rectangle(INSPECTION_BUTTON_X, INSPECTION_BUTTON_Y, INSPECTION_BUTTON_SIZE, INSPECTION_BUTTON_SIZE, INSPECTION_BUTTON_COLOR);
-    Rectangle eyeInspectionLight = new Rectangle(INSPECTION_BUTTON_LIGHT_X, INSPECTION_BUTTON_LIGHT_Y, INSPECTION_BUTTON_LIGHT_SIZE, INSPECTION_BUTTON_LIGHT_SIZE, "yellow-300");
+    Rectangle eyeInspectionButton = new Rectangle(INSPECTION_BUTTON_X, INSPECTION_BUTTON_Y, INSPECTION_BUTTON_SIZE, INSPECTION_BUTTON_SIZE, INSPECTION_BUTTON_COLOR, null);
+    Rectangle eyeInspectionLight = new Rectangle(INSPECTION_BUTTON_LIGHT_X, INSPECTION_BUTTON_LIGHT_Y, INSPECTION_BUTTON_LIGHT_SIZE, INSPECTION_BUTTON_LIGHT_SIZE, "yellow-300", null);
 
     DrawEyeInspection DEI = new DrawEyeInspection();
     DrawingEyesInspectionContext DEIC = new DrawingEyesInspectionContext(WORLD_WIDTH, WORLD_HEIGHT, eyeInspectionButton, eyeInspectionLight);

@@ -8,11 +8,12 @@ public class Rectangle {
     public String color;
     public String filePath;
 
-    public Rectangle(float x, float y, float width, float height, String color){
+    public Rectangle(float x, float y, float width, float height, String color, String filepath){
         this.x = x;
         this.y = y;
         this.width = width;
         this.height = height;
         this.color = color;
+        this.filePath = filepath;
     }
 }

@@ -24,11 +24,15 @@ public class MainWindowScreen extends ScalableGameScreen {
         this.eyesInspection = eyesInspection;
     }
 
+    public final float BACKGROUND_WIDTH = getWorldWidth();
+    public final float BACKGROUND_HEIGHT = getWorldHeight();;
+    public final float BACKGROUND_X = 0;
+    public final float BACKGROUND_Y = 0;
+
     public final float MAIN_TABLE_WIDTH = getWorldWidth();
-    public final float MAIN_TABLE_HEIGHT = (float) (getWorldHeight()/2.5);
+    public final float MAIN_TABLE_HEIGHT = getWorldHeight();;
     public final float MAIN_TABLE_X = 0;
     public final float MAIN_TABLE_Y = 0;
-    public final String MAIN_TABLE_COLOR = "gray-600"; //for placeholder
 
     public final float BODY_BUTTON_X = 700;
     public final float TEMPERATURE_BUTTON_X = 900;
@@ -37,31 +41,36 @@ public class MainWindowScreen extends ScalableGameScreen {
     public final float ACCEPT_BUTTON_X = 100;
     public final float DECLINE_BUTTON_X = 300;
     public final String ACCEPT_BUTTON_COLOR = "red-500";
-    public final String ACCEPT_BUTTON_COLOR_HOVERED = "red-700";
     public final String DECLINE_BUTTON_COLOR = "green-500";
-    public final String DECLINE_BUTTON_COLOR_HOVERED = "green-700";
 
     public final float BUTTON_Y = 100;
     public final float BUTTON_SIZE = 100;
     public final String BUTTON_INSPECTION_COLOR = "sky-500";
-    public final String BUTTON_INSPECTION_COLOR_HOVERED = "blue-600";
+
+    public final String MAIN_TABLE_FILEPATH = "resources/textures/mainWindow.png";
+    public final String BUTTON_TEMPERATURE_INSPECTION_FILEPATH = "resources/textures/temperatureInspectionButton.png";
+    public final String BUTTON_EYE_INSPECTION_FILEPATH = "resources/textures/eyeInspectionButton.png";
+    public final String BACKGROUND_FILEPATH = "resources/textures/background.png";
 
     public final String NPC_COLOR = "orange-100";
 
+    //background
+    Rectangle background = new Rectangle(BACKGROUND_X, BACKGROUND_Y, BACKGROUND_WIDTH, BACKGROUND_HEIGHT,null, BACKGROUND_FILEPATH);
+
     //main table
-    Rectangle mainTable = new Rectangle(MAIN_TABLE_X, MAIN_TABLE_Y, MAIN_TABLE_WIDTH, MAIN_TABLE_HEIGHT, MAIN_TABLE_COLOR);
+    Rectangle mainTable = new Rectangle(MAIN_TABLE_X, MAIN_TABLE_Y, MAIN_TABLE_WIDTH, MAIN_TABLE_HEIGHT,null, MAIN_TABLE_FILEPATH);
 
     //inspect buttons
-    Rectangle bodyInspectButton = new Rectangle(BODY_BUTTON_X, BUTTON_Y, BUTTON_SIZE, BUTTON_SIZE, BUTTON_INSPECTION_COLOR);
-    Rectangle temperatureInspectButton = new Rectangle(TEMPERATURE_BUTTON_X, BUTTON_Y, BUTTON_SIZE, BUTTON_SIZE, BUTTON_INSPECTION_COLOR);
-    Rectangle eyesInspectButton = new Rectangle(EYES_BUTTON_X, BUTTON_Y, BUTTON_SIZE, BUTTON_SIZE, BUTTON_INSPECTION_COLOR);
+    Rectangle bodyInspectButton = new Rectangle(BODY_BUTTON_X, BUTTON_Y, BUTTON_SIZE, BUTTON_SIZE, BUTTON_INSPECTION_COLOR, null);
+    Rectangle temperatureInspectButton = new Rectangle(TEMPERATURE_BUTTON_X, BUTTON_Y, BUTTON_SIZE, BUTTON_SIZE, null, BUTTON_TEMPERATURE_INSPECTION_FILEPATH);
+    Rectangle eyesInspectButton = new Rectangle(EYES_BUTTON_X, BUTTON_Y, BUTTON_SIZE, BUTTON_SIZE, null, BUTTON_EYE_INSPECTION_FILEPATH);
 
     //accept and decline buttons
-    Rectangle acceptButton = new Rectangle(ACCEPT_BUTTON_X, BUTTON_Y, BUTTON_SIZE, BUTTON_SIZE, ACCEPT_BUTTON_COLOR);
-    Rectangle declineButton = new Rectangle(DECLINE_BUTTON_X, BUTTON_Y, BUTTON_SIZE, BUTTON_SIZE, DECLINE_BUTTON_COLOR);
+    Rectangle acceptButton = new Rectangle(ACCEPT_BUTTON_X, BUTTON_Y, BUTTON_SIZE, BUTTON_SIZE, ACCEPT_BUTTON_COLOR, null);
+    Rectangle declineButton = new Rectangle(DECLINE_BUTTON_X, BUTTON_Y, BUTTON_SIZE, BUTTON_SIZE, DECLINE_BUTTON_COLOR, null);
 
     //NPC
-    NPCPosition NPCPosition = new NPCPosition(100, 200, 300, 400);
+    NPCPosition NPCPosition = new NPCPosition(300, 100, 200, 400);
     NPCManager npcManager = new NPCManager();
     NPC currentNPC;
 
@@ -78,6 +87,11 @@ public class MainWindowScreen extends ScalableGameScreen {
         currentNPC = npcManager.getCurrentNPC();
         NPCPosition.color = NPC_COLOR;
 
+        GameApp.addTexture("background", "textures/background.png");
+        GameApp.addTexture("mainWindow", "textures/mainWindow.png");
+        GameApp.addTexture("temperatureButton", "textures/temperatureInspectionButton.png");
+        GameApp.addTexture("eyeButton", "textures/eyeInspectionButton.png");
+
     }
 
     @Override
@@ -88,31 +102,7 @@ public class MainWindowScreen extends ScalableGameScreen {
         GameApp.clearScreen("black");
 
         DrawMainWindow DMW = new DrawMainWindow(bodyInspection, temperatureInspection, eyesInspection);
-        DMW.draw(new DrawingMainWindowContext(getWorldWidth(), getWorldHeight(), mainTable, bodyInspectButton, temperatureInspectButton, eyesInspectButton, acceptButton, declineButton, NPCPosition, currentNPC));
-
-        GameApp.startSpriteRendering();
-        GameApp.drawTextCentered("basic", npcManager.getCurrentNPC().getName(), getWorldWidth()/2, getWorldHeight() - 200, "white");
-        GameApp.drawTextCentered("basic", npcManager.getCurrentNPC().getGender(), getWorldWidth()/2, getWorldHeight() - 300, "white");
-        GameApp.endSpriteRendering();
-
-        //check if the cursor is hovering
-        if ((mouseX >= bodyInspectButton.x && mouseX <= bodyInspectButton.x + bodyInspectButton.width) && (mouseY >= bodyInspectButton.y && mouseY <= bodyInspectButton.y + bodyInspectButton.height)) {
-            bodyInspectButton.color = BUTTON_INSPECTION_COLOR_HOVERED;
-        } else if ((mouseX >= temperatureInspectButton.x && mouseX <= temperatureInspectButton.x + temperatureInspectButton.width) && (mouseY >= temperatureInspectButton.y && mouseY <= temperatureInspectButton.y + temperatureInspectButton.height)) {
-            temperatureInspectButton.color = BUTTON_INSPECTION_COLOR_HOVERED;
-        } else if ((mouseX >= eyesInspectButton.x && mouseX <= eyesInspectButton.x + eyesInspectButton.width) && (mouseY >= eyesInspectButton.y && mouseY <= eyesInspectButton.y + eyesInspectButton.height)) {
-            eyesInspectButton.color = BUTTON_INSPECTION_COLOR_HOVERED;
-        } else if ((mouseX >= acceptButton.x && mouseX <= acceptButton.x + acceptButton.width) && (mouseY >= acceptButton.y && mouseY <= acceptButton.y + acceptButton.height)) {
-            acceptButton.color = ACCEPT_BUTTON_COLOR_HOVERED;
-        } else if ((mouseX >= declineButton.x && mouseX <= declineButton.x + declineButton.width) && (mouseY >= declineButton.y && mouseY <= declineButton.y + declineButton.height)) {
-            declineButton.color = DECLINE_BUTTON_COLOR_HOVERED;
-        } else {
-            bodyInspectButton.color = BUTTON_INSPECTION_COLOR;
-            temperatureInspectButton.color = BUTTON_INSPECTION_COLOR;
-            eyesInspectButton.color = BUTTON_INSPECTION_COLOR;
-            acceptButton.color = ACCEPT_BUTTON_COLOR;
-            declineButton.color = DECLINE_BUTTON_COLOR;
-        }
+        DMW.draw(new DrawingMainWindowContext(getWorldWidth(), getWorldHeight(), background, mainTable, bodyInspectButton, temperatureInspectButton, eyesInspectButton, acceptButton, declineButton, NPCPosition, currentNPC));
 
         if (GameApp.isButtonJustPressed(Input.Buttons.LEFT)) {
             //now, there is no functionality related to sorting people to accept or decline, only changing NPCs

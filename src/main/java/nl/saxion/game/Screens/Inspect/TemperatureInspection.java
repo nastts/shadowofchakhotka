@@ -15,7 +15,7 @@ public class TemperatureInspection extends Inspect{
     }
 
     //objects
-    Rectangle temperatureInspectButton = new Rectangle(INSPECTION_BUTTON_X, INSPECTION_BUTTON_Y, INSPECTION_BUTTON_SIZE, INSPECTION_BUTTON_SIZE, INSPECTION_BUTTON_COLOR);
+    Rectangle temperatureInspectButton = new Rectangle(INSPECTION_BUTTON_X, INSPECTION_BUTTON_Y, INSPECTION_BUTTON_SIZE, INSPECTION_BUTTON_SIZE, INSPECTION_BUTTON_COLOR, null);
     NPCManager npcManager;
 
     //variables to change and display temperature

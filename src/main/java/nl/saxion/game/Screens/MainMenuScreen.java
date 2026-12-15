@@ -21,9 +21,9 @@ public class MainMenuScreen extends ScalableGameScreen {
     public String buttonColor = "buttonColor";
     public String main_font = "basic";
 
-    Rectangle startButton = new Rectangle(RECTANGLE_BUTTON_X, getWorldHeight() - 340, RECTANGLE_BUTTON_WIDTH, RECTANGLE_BUTTON_HEIGHT, buttonColor);
-    Rectangle settingsButton = new Rectangle(RECTANGLE_BUTTON_X, getWorldHeight() - 440, RECTANGLE_BUTTON_WIDTH, RECTANGLE_BUTTON_HEIGHT, buttonColor);
-    Rectangle exitButton = new Rectangle(RECTANGLE_BUTTON_X, getWorldHeight() - 540, RECTANGLE_BUTTON_WIDTH, RECTANGLE_BUTTON_HEIGHT, buttonColor);
+    Rectangle startButton = new Rectangle(RECTANGLE_BUTTON_X, getWorldHeight() - 340, RECTANGLE_BUTTON_WIDTH, RECTANGLE_BUTTON_HEIGHT, buttonColor, null);
+    Rectangle settingsButton = new Rectangle(RECTANGLE_BUTTON_X, getWorldHeight() - 440, RECTANGLE_BUTTON_WIDTH, RECTANGLE_BUTTON_HEIGHT, buttonColor, null);
+    Rectangle exitButton = new Rectangle(RECTANGLE_BUTTON_X, getWorldHeight() - 540, RECTANGLE_BUTTON_WIDTH, RECTANGLE_BUTTON_HEIGHT, buttonColor, null);
 
     @Override
     public void show() {
