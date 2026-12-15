@@ -30,5 +30,7 @@ public class NPC {
         return gender;
     }
 
-
+    public int getSicknessLevel(){
+        return sicknessLevel;
+    }
 }

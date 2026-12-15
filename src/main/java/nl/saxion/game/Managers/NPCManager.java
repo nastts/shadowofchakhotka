@@ -45,7 +45,6 @@ public class NPCManager {
                 String gender = getRandomGender();
                 int level = sicknessLevel();
                 NPC npc = new NPC(gender, selectName(gender), getTemperature(level), null, null);
-                npc.setSicknessLevel(level);
                 output.add(npc);}
             return output;
     }
