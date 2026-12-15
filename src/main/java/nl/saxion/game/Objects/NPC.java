@@ -7,6 +7,7 @@ public class NPC {
     private final float temperature;
     private final String drawingFile;
     private final NPCBody body;
+    private int sicknessLevel;
 
 
     public NPC(String gender, String name, float temperature, String drawingFile, NPCBody body){
@@ -29,6 +30,13 @@ public class NPC {
         return gender;
     }
 
+    public int getSicknessLevel() {
+        return sicknessLevel;
+    }
+
+    public void setSicknessLevel(int sicknessLevel) {
+        this.sicknessLevel = sicknessLevel;
+    }
     @Override
     public String toString() {
         return name + " " + temperature;

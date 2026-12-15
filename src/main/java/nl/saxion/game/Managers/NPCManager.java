@@ -45,8 +45,9 @@ public class NPCManager {
 
             for(int i = 0;i <= firstNames.getFirst().size()+firstNames.getLast().size();i++){ //Creates as many npcs as there are unique names
                 String gender = getRandomGender();
-                output.add(new NPC(gender,selectName(gender), getTemperature(sicknessLevel()),null,null));
-            }
+                int level = sicknessLevel();
+                NPC npc = new NPC(gender, selectName(gender), getTemperature(level), null, null);
+                output.add(npc);}
             return output;
     }
 
@@ -147,4 +148,15 @@ public class NPCManager {
         currentNPCindex++;
         return true;
     }
+
+
+    private int currentIndex = 0;
+
+    public NPC getCurrentNpc() {
+        if (npcList == null || npcList.isEmpty() || currentIndex < 0 || currentIndex >= npcList.size()) {
+            return null;
+        }
+        return npcList.get(currentIndex);
+    }
 }
+
