@@ -24,19 +24,19 @@ public class MainWindowScreen extends ScalableGameScreen {
         this.eyesInspection = eyesInspection;
     }
 
-    public final float BACKGROUND_WIDTH = getWorldWidth();
-    public final float BACKGROUND_HEIGHT = getWorldHeight();;
-    public final float BACKGROUND_X = 0;
-    public final float BACKGROUND_Y = 0;
+    public final float TEXTURE_WIDTH = getWorldWidth();
+    public final float TEXTURE_HEIGHT = getWorldHeight();
+    public final float TEXTURE_X = 0;
+    public final float TEXTURE_Y = 0;
 
-    public final float MAIN_TABLE_WIDTH = getWorldWidth();
-    public final float MAIN_TABLE_HEIGHT = getWorldHeight();;
-    public final float MAIN_TABLE_X = 0;
-    public final float MAIN_TABLE_Y = 0;
+    public final String MAIN_TABLE_FILEPATH = "resources/textures/mainWindow.png";
+    public final String BUTTON_TEMPERATURE_INSPECTION_FILEPATH = "resources/textures/temperatureInspectionButton.png";
+    public final String BUTTON_EYE_INSPECTION_FILEPATH = "resources/textures/eyeInspectionButton.png";
+    public final String BACKGROUND_FILEPATH = "resources/textures/background.png";
 
-    public final float BODY_BUTTON_X = 700;
-    public final float TEMPERATURE_BUTTON_X = 900;
-    public final float EYES_BUTTON_X = 1100;
+    public final float BODY_BUTTON_X = 1100;
+    public final float TEMPERATURE_BUTTON_X = 800;
+    public final float EYES_BUTTON_X = 900;
 
     public final float ACCEPT_BUTTON_X = 100;
     public final float DECLINE_BUTTON_X = 300;
@@ -47,23 +47,18 @@ public class MainWindowScreen extends ScalableGameScreen {
     public final float BUTTON_SIZE = 100;
     public final String BUTTON_INSPECTION_COLOR = "sky-500";
 
-    public final String MAIN_TABLE_FILEPATH = "resources/textures/mainWindow.png";
-    public final String BUTTON_TEMPERATURE_INSPECTION_FILEPATH = "resources/textures/temperatureInspectionButton.png";
-    public final String BUTTON_EYE_INSPECTION_FILEPATH = "resources/textures/eyeInspectionButton.png";
-    public final String BACKGROUND_FILEPATH = "resources/textures/background.png";
-
     public final String NPC_COLOR = "orange-100";
 
     //background
-    Rectangle background = new Rectangle(BACKGROUND_X, BACKGROUND_Y, BACKGROUND_WIDTH, BACKGROUND_HEIGHT,null, BACKGROUND_FILEPATH);
+    Rectangle background = new Rectangle(TEXTURE_X, TEXTURE_Y, TEXTURE_WIDTH, TEXTURE_HEIGHT,null, BACKGROUND_FILEPATH);
 
     //main table
-    Rectangle mainTable = new Rectangle(MAIN_TABLE_X, MAIN_TABLE_Y, MAIN_TABLE_WIDTH, MAIN_TABLE_HEIGHT,null, MAIN_TABLE_FILEPATH);
+    Rectangle mainTable = new Rectangle(TEXTURE_X, TEXTURE_Y, TEXTURE_WIDTH, TEXTURE_HEIGHT,null, MAIN_TABLE_FILEPATH);
 
     //inspect buttons
     Rectangle bodyInspectButton = new Rectangle(BODY_BUTTON_X, BUTTON_Y, BUTTON_SIZE, BUTTON_SIZE, BUTTON_INSPECTION_COLOR, null);
-    Rectangle temperatureInspectButton = new Rectangle(TEMPERATURE_BUTTON_X, BUTTON_Y, BUTTON_SIZE, BUTTON_SIZE, null, BUTTON_TEMPERATURE_INSPECTION_FILEPATH);
-    Rectangle eyesInspectButton = new Rectangle(EYES_BUTTON_X, BUTTON_Y, BUTTON_SIZE, BUTTON_SIZE, null, BUTTON_EYE_INSPECTION_FILEPATH);
+    Rectangle temperatureInspectButton = new Rectangle(TEXTURE_X, TEXTURE_Y, TEXTURE_WIDTH, TEXTURE_HEIGHT,BUTTON_INSPECTION_COLOR, BUTTON_TEMPERATURE_INSPECTION_FILEPATH);
+    Rectangle eyesInspectButton = new Rectangle(TEXTURE_X, TEXTURE_Y, TEXTURE_WIDTH, TEXTURE_HEIGHT,BUTTON_INSPECTION_COLOR, BUTTON_EYE_INSPECTION_FILEPATH);
 
     //accept and decline buttons
     Rectangle acceptButton = new Rectangle(ACCEPT_BUTTON_X, BUTTON_Y, BUTTON_SIZE, BUTTON_SIZE, ACCEPT_BUTTON_COLOR, null);
@@ -73,7 +68,6 @@ public class MainWindowScreen extends ScalableGameScreen {
     NPCPosition NPCPosition = new NPCPosition(300, 100, 200, 400);
     NPCManager npcManager = new NPCManager();
     NPC currentNPC;
-
 
     //inspection
     BodyInspection bodyInspection;
@@ -109,30 +103,23 @@ public class MainWindowScreen extends ScalableGameScreen {
             if ((mouseX >= acceptButton.x && mouseX <= acceptButton.x + acceptButton.width) && (mouseY >= acceptButton.y && mouseY <= acceptButton.y + acceptButton.height)) {
                 if (npcManager.changeCurrentNPCindex()) {
                     currentNPC = npcManager.getCurrentNPC();
-
                     bodyInspection.resetInspection();
                     temperatureInspection.resetInspection();
                     eyesInspection.resetInspection();
-
-                    npcManager.show();
                 }
             } else if ((mouseX >= declineButton.x && mouseX <= declineButton.x + declineButton.width) && (mouseY >= declineButton.y && mouseY <= declineButton.y + declineButton.height)) {
                 if (npcManager.changeCurrentNPCindex()) {
-
                     currentNPC = npcManager.getCurrentNPC();
-
                     bodyInspection.resetInspection();
                     temperatureInspection.resetInspection();
                     eyesInspection.resetInspection();
-
-                    npcManager.show();
                 }
                 //inspection buttons
             } else if ((mouseX >= bodyInspectButton.x && mouseX <= bodyInspectButton.x + bodyInspectButton.width) && (mouseY >= bodyInspectButton.y && mouseY <= bodyInspectButton.y + bodyInspectButton.height)) {
                 bodyInspection.startBodyInspection();
-            }else if ((mouseX >= temperatureInspectButton.x && mouseX <= temperatureInspectButton.x + temperatureInspectButton.width) && (mouseY >= temperatureInspectButton.y && mouseY <= temperatureInspectButton.y + temperatureInspectButton.height)) {
+            }else if ((mouseX >= TEMPERATURE_BUTTON_X && mouseX <= TEMPERATURE_BUTTON_X + BUTTON_SIZE) && (mouseY >= BUTTON_Y && mouseY <= BUTTON_Y + BUTTON_SIZE)) {
                 temperatureInspection.startTemperatureInspection(npcManager);
-            }else if ((mouseX >= eyesInspectButton.x && mouseX <= eyesInspectButton.x + eyesInspectButton.width) && (mouseY >= eyesInspectButton.y && mouseY <= eyesInspectButton.y + eyesInspectButton.height)) {
+            }else if ((mouseX >= EYES_BUTTON_X && mouseX <= EYES_BUTTON_X + BUTTON_SIZE) && (mouseY >= BUTTON_Y && mouseY <= BUTTON_Y + BUTTON_SIZE)) {
                 eyesInspection.startEyesInspection(npcManager);
             }
         }
