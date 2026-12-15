@@ -1,52 +1,58 @@
 package nl.saxion.game.Managers;
+
 import java.io.File;
 import java.io.FileNotFoundException;
-import java.lang.reflect.Array;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 import nl.saxion.game.Objects.NPC;
 import nl.saxion.gameapp.GameApp;
 
-// So, this class gets all the txt files from the created txt files,
-// it will load them,
-// then it loads a generated npc from npc manager, and looks up their
-// infection level. Based on that
-// it chooses which of the sickness stage dialogues to choose from,
-// it will then provide to ui one of the
-// MC phrases to show on screen, to greet the incoming citizen,
-// it will be a button on a screen like in NINAH to answer the citizen.
-// After player answers the greeting the npc responds
-// with one random of their own from incoming.txt then the class
-// will prompt the player to answer like the first time,
-// but now with how much time the person spend on the streets.
-// same will follow with the wellbeing.
-// After that the dialog window will close itself to
-// let the player choose an option to inspect the citizen
-
-
 public class DialogueManager {
 
-    public enum DialogueStep {
-        ARRIVED,        // Waiting for player to click "Greetings, comrade"
-        GREETED,        // NPC gave incoming line; waiting for "Days outside comrade?"
-        DAYS_OUTSIDE,   // NPC gave days_outside line; waiting for "Your wellbeing?"
-        WELLBEING,      // NPC gave wellbeing line; dialogue finished -> ready to inspect
-        DONE
-    }
+    private static final int STAGE_COUNT = 4;
+    private static final int BEAT_COUNT = 3;
+    private static final int MIN_TURNS = 3;
+    private static final int MAX_TURNS = 5;
+
+    private static final String BASE_PATH =
+            "src/main/resources/NPC_related_files/Dialogues/Random_NPC_phrases/";
+
+    private static final String[] STAGE_PREFIXES = {
+            "Random_NPC_phrases_",
+            "Random_NPC_1stage_ill_",
+            "Random_NPC_2stage_ill_",
+            "Random_NPC_3stage_ill_"
+    };
+
+    private static final String[][] BEAT_FILES = {
+            {"incoming.txt", "days_outside.txt", "wellbeing.txt"},
+            {"incoming.txt", "days outside.txt", "wellbeing.txt"},
+            {"incoming.txt", "days_outside.txt", "wellbeing.txt"},
+            {"incoming.txt", "days_outside.txt", "wellbeing.txt"}
+    };
+
+    private record DialogueTurn(String playerPrompt, ArrayList<String> npcPool) {}
+
+    // [stage][beatIndex] -> list of lines
     private final ArrayList<ArrayList<ArrayList<String>>> randomPools;
 
+    private final ArrayList<DialogueTurn> activeTurns = new ArrayList<>();
+    private int turnIndex = 0;
+
     private NPC activeNpc;
-    private DialogueStep currentStep = DialogueStep.DONE;
+    private boolean dialogueFinished = true;
     private String currentNpcLine = "";
     private String currentPlayerPrompt = "";
 
     public DialogueManager() {
-        randomPools = new ArrayList<>();
-        for (int stage = 0; stage < 4; stage++) {
-            ArrayList<ArrayList<String>> beats = new ArrayList<>();
-            beats.add(new ArrayList<>()); // 0: incoming
-            beats.add(new ArrayList<>()); // 1: days_outside
-            beats.add(new ArrayList<>()); // 2: wellbeing
+        randomPools = new ArrayList<>(STAGE_COUNT);
+
+        for (int stage = 0; stage < STAGE_COUNT; stage++) {
+            ArrayList<ArrayList<String>> beats = new ArrayList<>(BEAT_COUNT);
+            for (int beat = 0; beat < BEAT_COUNT; beat++) {
+                beats.add(new ArrayList<>());
+            }
             randomPools.add(beats);
         }
 
@@ -54,28 +60,19 @@ public class DialogueManager {
     }
 
     private void loadAllRandomPools() {
-        String base = "src/main/resources/NPC_related_files/Dialogues/Random_NPC_phrases/";
+        for (int stage = 0; stage < STAGE_COUNT; stage++) {
+            String prefix = STAGE_PREFIXES[stage];
 
-        // Stage 0: Healthy
-        randomPools.get(0).set(0, readLines(base + "Random_NPC_phrases_incoming.txt"));
-        randomPools.get(0).set(1, readLines(base + "Random_NPC_days_outside.txt"));
-        randomPools.get(0).set(2, readLines(base + "Random_NPC_wellbeing.txt"));
-
-        // Stage 1: Little ill
-        randomPools.get(1).set(0, readLines(base + "Random_NPC_1stage_ill_incoming.txt"));
-        randomPools.get(1).set(1, readLines(base + "Random_NPC_1stage_ill_days outside.txt"));
-        randomPools.get(1).set(2, readLines(base + "Random_NPC_1stage_ill_wellbeing.txt"));
-
-        // Stage 2: 2nd stage ill
-        randomPools.get(2).set(0, readLines(base + "Random_NPC_2stage_ill_incoming.txt"));
-        randomPools.get(2).set(1, readLines(base + "Random_NPC_2stage_ill_days_outside.txt"));
-        randomPools.get(2).set(2, readLines(base + "Random_NPC_2stage_ill_wellbeing.txt"));
-
-        // Stage 3: Complete ill (falls back safely to stage 2 until you add 3stage_ill files)
-        randomPools.get(3).set(0, readLinesOrFallback(base + "Random_NPC_3stage_ill_incoming.txt", randomPools.get(2).get(0)));
-        randomPools.get(3).set(1, readLinesOrFallback(base + "Random_NPC_3stage_ill_days_outside.txt", randomPools.get(2).get(1)));
-        randomPools.get(3).set(2, readLinesOrFallback(base + "Random_NPC_3stage_ill_wellbeing.txt", randomPools.get(2).get(2)));
-
+            for (int beat = 0; beat < BEAT_COUNT; beat++) {
+                String path = BASE_PATH + prefix + BEAT_FILES[stage][beat];
+                if (stage == 3) {
+                    ArrayList<String> fallback = randomPools.get(2).get(beat);
+                    randomPools.get(stage).set(beat, readLinesOrFallback(path, fallback));
+                } else {
+                    randomPools.get(stage).set(beat, readLines(path));
+                }
+            }
+        }
     }
 
     private ArrayList<String> readLines(String path) {
@@ -103,54 +100,62 @@ public class DialogueManager {
 
     public void startEncounter(NPC npc) {
         this.activeNpc = npc;
+        this.activeTurns.clear();
+        this.turnIndex = 0;
+
         if (npc == null) {
-            this.currentStep = DialogueStep.DONE;
+            this.dialogueFinished = true;
             this.currentNpcLine = "";
             this.currentPlayerPrompt = "";
             return;
         }
 
-        this.currentStep = DialogueStep.ARRIVED;
+        int stage = Math.clamp(npc.getSicknessLevel(), 0, STAGE_COUNT - 1);
+        buildDynamicTurns(stage);
+
+        this.dialogueFinished = false;
         this.currentNpcLine = "";
-        this.currentPlayerPrompt = "Greetings, comrade";
+        this.currentPlayerPrompt = activeTurns.getFirst().playerPrompt();
     }
 
-     // This is called when the player clicks the active dialogue prompt button.
+    private void buildDynamicTurns(int stage) {
+        List<DialogueTurn> baseTurns = List.of(
+                new DialogueTurn("Greetings, comrade", randomPools.get(stage).get(0)),
+                new DialogueTurn("Days outside comrade?", randomPools.get(stage).get(1)),
+                new DialogueTurn("Your wellbeing?", randomPools.get(stage).get(2))
+        );
+
+        int targetTurns = GameApp.randomInt(MIN_TURNS, MAX_TURNS);
+        activeTurns.addAll(baseTurns);
+
+        // If targetTurns is 4 or 5, append follow-up turns drawn from the existing pools
+        while (activeTurns.size() < targetTurns) {
+            int randomBeat = GameApp.randomInt(1, BEAT_COUNT - 1); // days_outside or wellbeing
+            String followUpPrompt = (randomBeat == 1)
+                    ? "Tell me more about your time outside."
+                    : "Are you sure about your condition?";
+            activeTurns.add(new DialogueTurn(followUpPrompt, randomPools.get(stage).get(randomBeat)));
+        }
+    }
 
     public void onPlayerPromptClicked() {
-        if (activeNpc == null) {
+        if (activeNpc == null || dialogueFinished || turnIndex >= activeTurns.size()) {
             return;
         }
 
-        int stage = Math.max(0, Math.min(3, activeNpc.getSicknessLevel()));
+        DialogueTurn currentTurn = activeTurns.get(turnIndex);
+        currentNpcLine = pickRandomFromPool(currentTurn.npcPool());
+        turnIndex++;
 
-        switch (currentStep) {
-            case ARRIVED -> {
-                currentNpcLine = pickRandomLine(stage, 0); // incoming
-                currentStep = DialogueStep.GREETED;
-                currentPlayerPrompt = "Days outside comrade?";
-            }
-            case GREETED -> {
-                currentNpcLine = pickRandomLine(stage, 1); // days_outside
-                currentStep = DialogueStep.DAYS_OUTSIDE;
-                currentPlayerPrompt = "Your wellbeing?";
-            }
-
-            case DAYS_OUTSIDE -> {
-                currentNpcLine = pickRandomLine(stage, 2); // wellbeing
-                currentStep = DialogueStep.WELLBEING;
-                currentPlayerPrompt = ""; // Dialogue finished -> UI hides prompt & opens inspect options
-            }
-
-            default -> {
-                currentStep = DialogueStep.DONE;
-                currentPlayerPrompt = "";
-            }
+        if (turnIndex < activeTurns.size()) {
+            currentPlayerPrompt = activeTurns.get(turnIndex).playerPrompt();
+        } else {
+            currentPlayerPrompt = "";
+            dialogueFinished = true;
         }
     }
 
-    private String pickRandomLine(int stage, int beat) {
-        ArrayList<String> pool = randomPools.get(stage).get(beat);
+    private String pickRandomFromPool(ArrayList<String> pool) {
         if (pool == null || pool.isEmpty()) {
             return "...";
         }
@@ -159,8 +164,12 @@ public class DialogueManager {
     }
 
     // Getters for UI / Screen
-    public DialogueStep getCurrentStep() {
-        return currentStep;
+    public int getCurrentTurnNumber() {
+        return turnIndex;
+    }
+
+    public int getTotalTurns() {
+        return activeTurns.size();
     }
 
     public String getCurrentNpcLine() {
@@ -172,6 +181,6 @@ public class DialogueManager {
     }
 
     public boolean isDialogueFinished() {
-        return currentStep == DialogueStep.WELLBEING || currentStep == DialogueStep.DONE;
+        return dialogueFinished;
     }
 }
