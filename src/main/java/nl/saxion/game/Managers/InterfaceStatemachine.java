@@ -4,8 +4,6 @@ import com.badlogic.gdx.Input;
 import nl.saxion.gameapp.GameApp;
 import nl.saxion.game.ContextClasses.DrawingMenuContext;
 import nl.saxion.game.DrawingClasses.DrawMainMenu;
-import nl.saxion.game.Objects.MainMenuButton;
-
 import java.io.FileNotFoundException;
 
 public class InterfaceStatemachine {
@@ -45,7 +43,8 @@ enum GameState{
 
     STARTGAME{
         public boolean startGame(){
-            if(GameApp.getCurrentScreenName().equals("MainMenuScreen")) //&& //mouseX >= start_button.x && mouseX <= start_button.x + start_button.width) && (mouseY >= start_button.y && mouseY <= start_button.y + start_button.height))){
+            if(GameApp.getCurrentScreenName().equals("MainMenuScreen")) //&& //mouseX >= start_button.x && mouseX <= start_button.x + start_button.width) && (mouseY >= start_button.y && mouseY <= start_button.y + start_button.height)))
+                 {
                 GameApp.switchScreen("YourGameScreen");
                 return true;
             }
@@ -65,8 +64,8 @@ enum GameState{
 
     EXITGAME{
         public void exitGame(){
-            if({
-            GameApp.quit();}
+            //if({
+            //GameApp.quit();}
         }
     },
 
