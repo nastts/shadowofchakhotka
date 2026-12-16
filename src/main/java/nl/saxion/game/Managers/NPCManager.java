@@ -47,7 +47,7 @@ public class NPCManager {
 
             for(int i = 0;i <= firstNames.getFirst().size()+firstNames.getLast().size();i++){ //Creates as many npcs as there are unique names
                 String gender = getRandomGender();
-                output.add(new NPC(gender,selectName(gender), getTemperature(sicknessLevel()),null,null, null));
+                output.add(new NPC(gender,selectName(gender), getTemperature(sicknessLevel()),null,null, null, sicknessLevel()));
             }
             return output;
     }
@@ -151,7 +151,7 @@ public class NPCManager {
 
 
         return tempDialogue;
-    };
+    }
 
     private String selectName(String gender){//0 for male and 1 for female
 

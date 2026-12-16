@@ -4,7 +4,7 @@ import com.badlogic.gdx.Input;
 import nl.saxion.game.ContextClasses.DrawingMainWindowContext;
 import nl.saxion.game.DrawingClasses.DrawMainWindow;
 import nl.saxion.game.Managers.NPCManager;
-import nl.saxion.game.Objects.NPC_Objects.NPC;
+import nl.saxion.game.Objects.NPC_Objects.*;
 import nl.saxion.game.Objects.UI_Objects.*;
 import nl.saxion.game.Screens.Inspect.*;
 import nl.saxion.gameapp.GameApp;

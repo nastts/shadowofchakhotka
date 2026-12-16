@@ -5,7 +5,7 @@ import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
-import nl.saxion.game.Objects.NPC;
+import nl.saxion.game.Objects.NPC_Objects.NPC;
 import nl.saxion.gameapp.GameApp;
 
 public class DialogueManager {

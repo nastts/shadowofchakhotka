@@ -4,7 +4,7 @@ import com.badlogic.gdx.Input;
 import nl.saxion.game.ContextClasses.DrawingEyesInspectionContext;
 import nl.saxion.game.DrawingClasses.DrawEyeInspection;
 import nl.saxion.game.Managers.NPCManager;
-import nl.saxion.game.Objects.Rectangle;
+import nl.saxion.game.Objects.UI_Objects.Rectangle;
 import nl.saxion.gameapp.GameApp;
 
 import java.io.FileNotFoundException;
