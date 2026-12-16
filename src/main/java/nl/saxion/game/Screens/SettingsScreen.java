@@ -1,13 +1,17 @@
 package nl.saxion.game.Screens;
 
 import com.badlogic.gdx.Input;
+import nl.saxion.game.Managers.InterfaceStateMachine;
 import nl.saxion.gameapp.GameApp;
 import nl.saxion.gameapp.screens.ScalableGameScreen;
 
 public class SettingsScreen extends ScalableGameScreen {
-    public SettingsScreen() {
+    public SettingsScreen(InterfaceStateMachine interfaceStateMachine) {
         super(1280, 720);
+        this.interfaceStateMachine = interfaceStateMachine;
     }
+
+    InterfaceStateMachine interfaceStateMachine;
 
     @Override
     public void show() {
@@ -19,7 +23,7 @@ public class SettingsScreen extends ScalableGameScreen {
         super.render(delta);
 
         if (GameApp.isKeyPressed(Input.Keys.ENTER)){
-            GameApp.switchScreen("MainMenuScreen");
+            interfaceStateMachine.closeSettings();
         }
 
         GameApp.clearScreen("black");

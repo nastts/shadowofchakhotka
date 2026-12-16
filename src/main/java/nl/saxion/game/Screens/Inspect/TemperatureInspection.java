@@ -3,25 +3,34 @@ package nl.saxion.game.Screens.Inspect;
 import com.badlogic.gdx.Input;
 import nl.saxion.game.ContextClasses.DrawingTemperatureInspectionContext;
 import nl.saxion.game.DrawingClasses.DrawTemperatureInspection;
-import nl.saxion.game.Managers.NPCManager;
+import nl.saxion.game.Managers.*;
 import nl.saxion.game.Objects.UI_Objects.Rectangle;
 import nl.saxion.gameapp.GameApp;
 
 import java.io.FileNotFoundException;
 
 public class TemperatureInspection extends Inspect{
-    public TemperatureInspection() throws FileNotFoundException {
-        super();
+    public TemperatureInspection(InterfaceStateMachine interfaceStateMachine, NPCManager npcManager) throws FileNotFoundException {
+        super(interfaceStateMachine);
+        this.npcManager = npcManager;
     }
 
     //objects
-    Rectangle temperatureInspectButton = new Rectangle(INSPECTION_BUTTON_X, INSPECTION_BUTTON_Y, INSPECTION_BUTTON_SIZE, INSPECTION_BUTTON_SIZE, INSPECTION_BUTTON_COLOR);
+    Rectangle temperatureInspectButton = new Rectangle(INSPECTION_BUTTON_X,
+            INSPECTION_BUTTON_Y,
+            INSPECTION_BUTTON_SIZE,
+            INSPECTION_BUTTON_SIZE,
+            INSPECTION_BUTTON_COLOR,
+            null
+    );
     NPCManager npcManager;
 
     //variables to change and display temperature
     String currentTemperature = "0.0";
     String temperatureForWaitingDots = "...";
     String temperatureForWaitingNothing = "";
+
+
     float temperatureX = temperatureInspectButton.x + temperatureInspectButton.width / 2;
     float temperatureY = temperatureInspectButton.y + temperatureInspectButton.height / 2;
 
@@ -37,12 +46,6 @@ public class TemperatureInspection extends Inspect{
             "yellow-300", temperatureInspectButton
     );
 
-    public void startTemperatureInspection(NPCManager npcManager){
-        this.npcManager = npcManager;
-        if (openInspectWindow()){
-            GameApp.switchScreen("TemperatureInspectionScreen");
-        }
-    }
     @Override
     public void render(float delta) {
         super.render(delta);
