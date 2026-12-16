@@ -1,13 +1,8 @@
 package nl.saxion.game;
 
-import nl.saxion.game.Managers.InterfaceStateMachine;
-import nl.saxion.game.Managers.NPCManager;
-import nl.saxion.game.Screens.Inspect.BodyInspection;
-import nl.saxion.game.Screens.Inspect.EyesInspection;
-import nl.saxion.game.Screens.Inspect.TemperatureInspection;
-import nl.saxion.game.Screens.MainWindowScreen;
-import nl.saxion.game.Screens.MainMenuScreen;
-import nl.saxion.game.Screens.SettingsScreen;
+import nl.saxion.game.Managers.*;
+import nl.saxion.game.Screens.Inspect.*;
+import nl.saxion.game.Screens.*;
 import nl.saxion.gameapp.GameApp;
 
 import java.io.FileNotFoundException;
