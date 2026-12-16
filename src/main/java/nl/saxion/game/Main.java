@@ -14,10 +14,10 @@ import java.io.FileNotFoundException;
 public class Main {
     public static void main(String[] args) throws FileNotFoundException {
 
-        BodyInspection bodyInspection = new BodyInspection();
-        TemperatureInspection temperatureInspection = new TemperatureInspection();
-        EyesInspection eyesInspection = new EyesInspection();
         InterfaceStateMachine interfaceStateMachine = new InterfaceStateMachine();
+        BodyInspection bodyInspection = new BodyInspection(interfaceStateMachine);
+        TemperatureInspection temperatureInspection = new TemperatureInspection(interfaceStateMachine);
+        EyesInspection eyesInspection = new EyesInspection(interfaceStateMachine);
 
         // Add screens
         GameApp.addScreen("MainMenuScreen", new MainMenuScreen(interfaceStateMachine));

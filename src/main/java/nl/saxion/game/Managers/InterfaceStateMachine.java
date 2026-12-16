@@ -6,7 +6,7 @@ import nl.saxion.game.Screens.Inspect.TemperatureInspection;
 import nl.saxion.gameapp.GameApp;
 
 public class InterfaceStateMachine {
-    String currentState = GameState.MENU.screen;
+    public String currentState = GameState.MENU.screen;
 
     public String getCurrentState(){
         return currentState;
@@ -38,26 +38,33 @@ public class InterfaceStateMachine {
     public void openBodyInspection(BodyInspection bodyInspection){
         if (currentState.equalsIgnoreCase(GameState.GAME.screen)){
             bodyInspection.startBodyInspection();
-            currentState = GameState.BODYINSPECTION.screen;
+            currentState = GameState.BODY_INSPECTION.screen;
         }
     }
 
     public void openTemperatureInspection(TemperatureInspection temperatureInspection, NPCManager npcManager){
         if (currentState.equalsIgnoreCase(GameState.GAME.screen)){
             temperatureInspection.startTemperatureInspection(npcManager);
-            currentState = GameState.TEMPERATUREINSPECTION.screen;
+            currentState = GameState.TEMPERATURE_INSPECTION.screen;
         }
     }
 
     public void openEyesInspection(EyesInspection eyesInspection, NPCManager npcManager){
         if (currentState.equalsIgnoreCase(GameState.GAME.screen)){
             eyesInspection.startEyesInspection(npcManager);
-            currentState = GameState.EYESINSPECTION.screen;
+            currentState = GameState.EYES_INSPECTION.screen;
         }
     }
 
     public void closeInspection(){
-        
+        if (
+                currentState.equalsIgnoreCase(GameState.BODY_INSPECTION.screen) ||
+                currentState.equalsIgnoreCase(GameState.TEMPERATURE_INSPECTION.screen)||
+                currentState.equalsIgnoreCase(GameState.EYES_INSPECTION.screen)
+        ){
+            GameApp.switchScreen(GameState.GAME.screen);
+            currentState = GameState.GAME.screen;
+        }
     }
 }
 
@@ -65,12 +72,12 @@ enum GameState{
     MENU("MainMenuScreen"),
     GAME("YourGameScreen"),
     SETTINGS("SettingsScreen"),
-    TEMPERATUREINSPECTION("TemperatureInspectionScreen"),
-    EYESINSPECTION("EyesInspectionScreen"),
-    BODYINSPECTION("BodyInspectionScreen");
+    TEMPERATURE_INSPECTION("TemperatureInspectionScreen"),
+    EYES_INSPECTION("EyesInspectionScreen"),
+    BODY_INSPECTION("BodyInspectionScreen");
     //PAUSE(""),
 
-    public String screen;
+    public final String screen;
 
     GameState(String screen){
         this.screen = screen;

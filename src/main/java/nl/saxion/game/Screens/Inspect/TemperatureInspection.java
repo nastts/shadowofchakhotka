@@ -3,6 +3,7 @@ package nl.saxion.game.Screens.Inspect;
 import com.badlogic.gdx.Input;
 import nl.saxion.game.ContextClasses.DrawingTemperatureInspectionContext;
 import nl.saxion.game.DrawingClasses.DrawTemperatureInspection;
+import nl.saxion.game.Managers.InterfaceStateMachine;
 import nl.saxion.game.Managers.NPCManager;
 import nl.saxion.game.Objects.UI_Objects.Rectangle;
 import nl.saxion.gameapp.GameApp;
@@ -10,8 +11,8 @@ import nl.saxion.gameapp.GameApp;
 import java.io.FileNotFoundException;
 
 public class TemperatureInspection extends Inspect{
-    public TemperatureInspection() throws FileNotFoundException {
-        super();
+    public TemperatureInspection(InterfaceStateMachine interfaceStateMachine) throws FileNotFoundException {
+        super(interfaceStateMachine);
     }
 
     //objects

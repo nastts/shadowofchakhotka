@@ -1,12 +1,13 @@
 package nl.saxion.game.Screens.Inspect;
 
+import nl.saxion.game.Managers.InterfaceStateMachine;
 import nl.saxion.gameapp.GameApp;
 
 import java.io.FileNotFoundException;
 
 public class BodyInspection extends Inspect {
-    public BodyInspection() throws FileNotFoundException {
-        super();
+    public BodyInspection(InterfaceStateMachine interfaceStateMachine) throws FileNotFoundException {
+        super(interfaceStateMachine);
     }
 
     public void startBodyInspection(){

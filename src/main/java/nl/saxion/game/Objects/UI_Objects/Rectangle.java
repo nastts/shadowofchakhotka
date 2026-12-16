@@ -8,7 +8,7 @@ public class Rectangle {
     public float width;
     public float height;
     public String color;
-    public File filePath;
+    public String filePath;
 
     public Rectangle(float x, float y, float width, float height, String color, String filepath){
         this.x = x;

@@ -1,6 +1,7 @@
 package nl.saxion.game.Screens.Inspect;
 
 import com.badlogic.gdx.Input;
+import nl.saxion.game.Managers.InterfaceStateMachine;
 import nl.saxion.gameapp.GameApp;
 import nl.saxion.gameapp.screens.ScalableGameScreen;
 
@@ -8,8 +9,9 @@ import java.io.FileNotFoundException;
 
 public class Inspect extends ScalableGameScreen {
 
-    public Inspect() throws FileNotFoundException {
+    public Inspect(InterfaceStateMachine interfaceStateMachine) throws FileNotFoundException {
         super(1280, 720);
+        this.interfaceStateMachine = interfaceStateMachine;
     }
 
     //timer
@@ -26,6 +28,8 @@ public class Inspect extends ScalableGameScreen {
 
     public boolean isUsed = false;
     public boolean isOpen = false;
+
+    InterfaceStateMachine interfaceStateMachine;
 
     public void resetInspection(){
         isUsed = false;
@@ -54,8 +58,7 @@ public class Inspect extends ScalableGameScreen {
 
     public void endInspection(){
         if (closeInspectWindow()){
-            //go back to the main menu, this option becomes unavailable
-            GameApp.switchScreen("YourGameScreen");
+            interfaceStateMachine.closeInspection();
         }
     }
 

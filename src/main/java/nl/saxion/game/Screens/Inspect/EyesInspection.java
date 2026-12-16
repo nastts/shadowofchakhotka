@@ -3,6 +3,7 @@ package nl.saxion.game.Screens.Inspect;
 import com.badlogic.gdx.Input;
 import nl.saxion.game.ContextClasses.DrawingEyesInspectionContext;
 import nl.saxion.game.DrawingClasses.DrawEyeInspection;
+import nl.saxion.game.Managers.InterfaceStateMachine;
 import nl.saxion.game.Managers.NPCManager;
 import nl.saxion.game.Objects.UI_Objects.Rectangle;
 import nl.saxion.gameapp.GameApp;
@@ -10,8 +11,8 @@ import nl.saxion.gameapp.GameApp;
 import java.io.FileNotFoundException;
 
 public class EyesInspection extends Inspect{
-    public EyesInspection() throws FileNotFoundException {
-        super();
+    public EyesInspection(InterfaceStateMachine interfaceStateMachine) throws FileNotFoundException {
+        super(interfaceStateMachine);
     }
 
     public final float INSPECTION_BUTTON_LIGHT_X = 200;
