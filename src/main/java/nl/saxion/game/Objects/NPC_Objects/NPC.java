@@ -1,5 +1,4 @@
-package nl.saxion.game.Objects;
-
+package nl.saxion.game.Objects.NPC_Objects;
 
 public class NPC {
     private final String name;
@@ -7,15 +6,18 @@ public class NPC {
     private final float temperature;
     private final String drawingFile;
     private final NPCBody body;
+    private Dialogue dialogue;
     private int sicknessLevel;
 
 
-    public NPC(String gender, String name, float temperature, String drawingFile, NPCBody body){
+    public NPC(String gender, String name, float temperature, String drawingFile, NPCBody body, Dialogue dialogue, int sicknessLevel){
         this.gender = gender;
         this.name = name;
         this.temperature = temperature;
         this.drawingFile = drawingFile;
         this.body = body;
+        this.dialogue=dialogue;
+        this.sicknessLevel=sicknessLevel;
     }
 
     public String getName() {
@@ -30,13 +32,10 @@ public class NPC {
         return gender;
     }
 
-    public int getSicknessLevel() {
-        return sicknessLevel;
-    }
+    public Dialogue getDialogue(){return dialogue;}
 
-    public void setSicknessLevel(int sicknessLevel) {
-        this.sicknessLevel = sicknessLevel;
-    }
+    public int getSicknessLevel(){return sicknessLevel;}
+
     @Override
     public String toString() {
         return name + " " + temperature;

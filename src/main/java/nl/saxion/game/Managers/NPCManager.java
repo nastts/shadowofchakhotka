@@ -1,23 +1,25 @@
 package nl.saxion.game.Managers;
-
-import nl.saxion.game.Objects.NPC;
+import nl.saxion.game.Objects.NPC_Objects.*;
 import nl.saxion.gameapp.GameApp;
-
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
+import java.util.Objects;
 import java.util.Scanner;
+import static nl.saxion.game.Managers.Helper.*;
 
 public class NPCManager {
     private final ArrayList<ArrayList<String>> firstNames; //first array is for Male names second is for female names
     private final ArrayList<ArrayList<String>> lastNames;
     private final ArrayList<NPC> npcList;
     private int currentNPCindex;
+    private final ArrayList<StoryNPC> storyNPCS;
 
     public NPCManager() throws FileNotFoundException {
        this.firstNames = getNamesFromFile(new File("src/main/resources/NPC name files/First names.txt"));
        this.lastNames = getNamesFromFile(new File("src/main/resources/NPC name files/LastNames.txt"));
        this.npcList = createNpcs();
+       this.storyNPCS = loadStoryNpcs();
        this.currentNPCindex = 0;
     }
 
@@ -45,10 +47,69 @@ public class NPCManager {
 
             for(int i = 0;i <= firstNames.getFirst().size()+firstNames.getLast().size();i++){ //Creates as many npcs as there are unique names
                 String gender = getRandomGender();
-                int level = sicknessLevel();
-                NPC npc = new NPC(gender, selectName(gender), getTemperature(level), null, null);
-                output.add(npc);}
+                output.add(new NPC(gender,selectName(gender), getTemperature(sicknessLevel()),null,null, null, sicknessLevel()));
+            }
             return output;
+    }
+    private ArrayList<StoryNPC> loadStoryNpcs() throws FileNotFoundException {
+
+        ArrayList<File> npcFiles = new ArrayList<>();
+        ArrayList<StoryNPC> output = new ArrayList<>();
+
+        File temp = new File("src/main/resources/StoryNPCS/NPCFiles");
+        Scanner scr = new Scanner(temp);
+
+        while(scr.hasNextLine()){
+            npcFiles.add(new File(scr.nextLine()));
+        }
+
+        scr.close();
+
+        for(File file:npcFiles){
+            StoryNPC tempNPC = createStoryNpc(file);
+            System.out.println(tempNPC);
+            output.add(tempNPC);
+        }
+
+
+        return output;
+    }
+
+    private StoryNPC createStoryNpc(File file) throws FileNotFoundException {
+
+        int events;
+        String name;
+        ArrayList<Dialogue> tempDialogue = new ArrayList<>();
+        Scanner scr = new Scanner(file).useDelimiter("/");
+        scr.nextLine();
+
+        name = scr.next().replace("/","");
+        String temp = scr.nextLine().replace("/","");
+        events = Integer.parseInt(temp);
+
+        int eventIndex = 0;
+
+        for (int i = 0; i < events; i++) {
+            tempDialogue.add(new Dialogue());
+        }
+
+        int index = 0;
+        while(scr.hasNextLine()){
+
+            String line = scr.nextLine();
+            if(line.equalsIgnoreCase("*")) eventIndex++;
+            else if(index==0){
+                tempDialogue.get(eventIndex).addNPCSpeech(line);
+            } else if(index == 1) {
+                tempDialogue.get(eventIndex).addPlayerReply(line);
+            }
+            if(index == 1) index=0;
+            index++;
+        }
+        StoryNPC output = new StoryNPC(name, null, tempDialogue);
+        scr.close();
+
+        return output;
     }
 
     private String getRandomGender(){
@@ -66,6 +127,30 @@ public class NPCManager {
         }
 
         return output[GameApp.randomInt(0,2)];
+    }
+
+        private ArrayList<Dialogue> getDialogue(Scanner scr, int events){
+
+        int dialogueIndex = 0;
+        ArrayList<Dialogue> tempDialogue = new ArrayList<>();
+
+        for (int i = 0; i < events; i++) {
+            tempDialogue.add(new Dialogue());
+        }
+
+        int player=0;
+        while(scr.hasNextLine()){
+            //This is a complete mess. Do not bother touching it
+            tempDialogue.get(dialogueIndex).addNPCSpeech(scr.nextLine());
+            tempDialogue.get(dialogueIndex).addPlayerReply(scr.nextLine());
+            player++;
+            String check = scr.nextLine();
+            if(Objects.equals(check, "+")) dialogueIndex++;
+            System.out.println( player);
+        }
+
+
+        return tempDialogue;
     }
 
     private String selectName(String gender){//0 for male and 1 for female
@@ -118,18 +203,13 @@ public class NPCManager {
     private int sicknessLevel(){
         int sicknessLevel = GameApp.randomInt(0,100);
 
-        if(isBetween(sicknessLevel,0,10)){ //this lets you adjust how rare each sickness level is
+        if(isBetween(sicknessLevel,0,30)){ //this lets you adjust how rare each sickness level is
             return 0;
-        } else if (isBetween(sicknessLevel,11,50)){
+        } else if (isBetween(sicknessLevel,30,50)){
             return 1;
         } else if(isBetween(sicknessLevel,51,90)){
             return 2;
         } else return 3;
-    }
-
-    public static boolean isBetween(int x, int lower, int upper) {return lower <= x && x <= upper;}
-    private float convertIntToRational(int number){ //need this to get the numbers after the decimal point
-        return (float) number /100;
     }
 
 
@@ -148,15 +228,4 @@ public class NPCManager {
         currentNPCindex++;
         return true;
     }
-
-
-    private int currentIndex = 0;
-
-    public NPC getCurrentNpc() {
-        if (npcList == null || npcList.isEmpty() || currentIndex < 0 || currentIndex >= npcList.size()) {
-            return null;
-        }
-        return npcList.get(currentIndex);
-    }
 }
-

@@ -1,6 +1,6 @@
 package nl.saxion.game.Managers;
 import com.sun.source.tree.CaseTree;
-import nl.saxion.game.Objects.NPC;
+import nl.saxion.game.Objects.NPC_Objects.NPC;
 import nl.saxion.gameapp.GameApp;
 
 public class EndOfTheDayResultsManager {

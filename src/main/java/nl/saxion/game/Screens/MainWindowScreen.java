@@ -5,12 +5,9 @@ import nl.saxion.game.ContextClasses.DrawingMainWindowContext;
 import nl.saxion.game.DrawingClasses.DrawMainWindow;
 import nl.saxion.game.Managers.InterfaceStateMachine;
 import nl.saxion.game.Managers.NPCManager;
-import nl.saxion.game.Objects.Rectangle;
-import nl.saxion.game.Objects.NPC;
-import nl.saxion.game.Objects.NPCPosition;
-import nl.saxion.game.Screens.Inspect.BodyInspection;
-import nl.saxion.game.Screens.Inspect.EyesInspection;
-import nl.saxion.game.Screens.Inspect.TemperatureInspection;
+import nl.saxion.game.Objects.NPC_Objects.*;
+import nl.saxion.game.Objects.UI_Objects.*;
+import nl.saxion.game.Screens.Inspect.*;
 import nl.saxion.gameapp.GameApp;
 import nl.saxion.gameapp.screens.ScalableGameScreen;
 

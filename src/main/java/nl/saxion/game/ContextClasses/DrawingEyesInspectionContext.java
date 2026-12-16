@@ -1,6 +1,6 @@
 package nl.saxion.game.ContextClasses;
 
-import nl.saxion.game.Objects.Rectangle;
+import nl.saxion.game.Objects.UI_Objects.Rectangle;
 
 public class DrawingEyesInspectionContext {
     public float worldWith;

@@ -4,7 +4,7 @@ import com.badlogic.gdx.Input;
 import nl.saxion.game.ContextClasses.DrawingMenuContext;
 import nl.saxion.game.DrawingClasses.DrawMainMenu;
 import nl.saxion.game.Managers.InterfaceStateMachine;
-import nl.saxion.game.Objects.Rectangle;
+import nl.saxion.game.Objects.UI_Objects.Rectangle;
 import nl.saxion.gameapp.GameApp;
 import nl.saxion.gameapp.screens.ScalableGameScreen;
 
