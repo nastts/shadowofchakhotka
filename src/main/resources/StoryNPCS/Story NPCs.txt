@@ -1,15 +1,15 @@
-Name, story events
-John Wick/2
-Hello
-fuck off
-33
-44
-55
-66
-77
-88
-10
-10
+Name
+John Wick
+NPC dialogue 1
+Player dialogue 1
+NPC dialogue 2
+Player dialogue 2
+NPC dialogue 3
+Player dialogue 3
+NPC dialogue 4
+Player dialogue 4
+NPC dialogue 5
+Player dialogue 5
 *
-something
-reply
+NPC dialogue 1
+Player dialogue 1

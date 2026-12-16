@@ -76,28 +76,24 @@ public class NPCManager {
     }
 
     private StoryNPC createStoryNpc(File file) throws FileNotFoundException {
-
-        int events;
         String name;
         ArrayList<Dialogue> tempDialogue = new ArrayList<>();
         Scanner scr = new Scanner(file).useDelimiter("/");
         scr.nextLine();
 
-        name = scr.next().replace("/","");
-        String temp = scr.nextLine().replace("/","");
-        events = Integer.parseInt(temp);
-
+        name = scr.nextLine().replace("/","");
         int eventIndex = 0;
+        tempDialogue.add(new Dialogue());
 
-        for (int i = 0; i < events; i++) {
-            tempDialogue.add(new Dialogue());
-        }
 
         int index = 0;
         while(scr.hasNextLine()){
 
             String line = scr.nextLine();
-            if(line.equalsIgnoreCase("*")) eventIndex++;
+            if(line.equalsIgnoreCase("*")){
+                eventIndex++;
+                tempDialogue.add(new Dialogue());
+            }
             else if(index==0){
                 tempDialogue.get(eventIndex).addNPCSpeech(line);
             } else if(index == 1) {
