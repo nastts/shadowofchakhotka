@@ -1,4 +1,4 @@
-package nl.saxion.game.Objects;
+package nl.saxion.game.Objects.UI_Objects;
 
 public class NPCPosition {
     public float x;

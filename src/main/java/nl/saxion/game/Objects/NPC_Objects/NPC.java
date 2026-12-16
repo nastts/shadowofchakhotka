@@ -1,4 +1,4 @@
-package nl.saxion.game.Objects;
+package nl.saxion.game.Objects.NPC_Objects;
 
 
 public class NPC {
@@ -7,14 +7,16 @@ public class NPC {
     private final float temperature;
     private final String drawingFile;
     private final NPCBody body;
+    private Dialogue dialogue;
 
 
-    public NPC(String gender, String name, float temperature, String drawingFile, NPCBody body){
+    public NPC(String gender, String name, float temperature, String drawingFile, NPCBody body, Dialogue dialogue){
         this.gender = gender;
         this.name = name;
         this.temperature = temperature;
         this.drawingFile = drawingFile;
         this.body = body;
+        this.dialogue=dialogue;
     }
 
     public String getName() {
@@ -28,6 +30,8 @@ public class NPC {
     public String getGender(){
         return gender;
     }
+
+    public Dialogue getDialogue(){return dialogue;}
 
     @Override
     public String toString() {

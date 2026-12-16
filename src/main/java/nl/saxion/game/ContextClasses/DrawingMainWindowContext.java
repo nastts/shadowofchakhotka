@@ -1,8 +1,8 @@
 package nl.saxion.game.ContextClasses;
 
-import nl.saxion.game.Objects.Rectangle;
-import nl.saxion.game.Objects.NPC;
-import nl.saxion.game.Objects.NPCPosition;
+import nl.saxion.game.Objects.UI_Objects.Rectangle;
+import nl.saxion.game.Objects.NPC_Objects.NPC;
+import nl.saxion.game.Objects.UI_Objects.NPCPosition;
 
 public class DrawingMainWindowContext {
     //general variables applied for all layers

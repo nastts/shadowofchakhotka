@@ -1,4 +1,6 @@
-package nl.saxion.game.Objects;
+package nl.saxion.game.Objects.UI_Objects;
+
+import java.io.File;
 
 public class Rectangle {
     public float x;
@@ -6,7 +8,7 @@ public class Rectangle {
     public float width;
     public float height;
     public String color;
-    public String filePath;
+    public File filePath;
 
     public Rectangle(float x, float y, float width, float height, String color){
         this.x = x;
