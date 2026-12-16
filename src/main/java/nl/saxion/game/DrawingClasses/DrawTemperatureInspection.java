@@ -1,10 +1,10 @@
 package nl.saxion.game.DrawingClasses;
 
 import nl.saxion.game.ContextClasses.DrawingTemperatureInspectionContext;
-import nl.saxion.game.ContextClasses.DrawingMenuContext;
 import nl.saxion.gameapp.GameApp;
 
-public class DrawTemperatureInspection extends DrawTemplate<DrawingMenuContext>{
+public class DrawTemperatureInspection extends DrawTemplate<DrawingTemperatureInspectionContext>{
+
     public void drawTemperature(DrawingTemperatureInspectionContext context){
         temperatureTextLayer(context);
     }

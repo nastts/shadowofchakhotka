@@ -1,4 +1,4 @@
-package nl.saxion.game.Objects.NPC_Objects;
+package nl.saxion.game.Objects;
 
 
 public class NPC {

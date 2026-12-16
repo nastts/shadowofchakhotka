@@ -11,6 +11,11 @@ public class Inspect extends ScalableGameScreen {
     public Inspect() throws FileNotFoundException {
         super(1280, 720);
     }
+
+    //timer
+    public float elapsedTime = 0f;
+    public final float spawnInterval = 3f;
+
     public final float WORLD_WIDTH = getWorldWidth();
     public final float WORLD_HEIGHT = getWorldHeight();
     public final float INSPECTION_BUTTON_X = 100;
@@ -25,11 +30,11 @@ public class Inspect extends ScalableGameScreen {
     public void resetInspection(){
         isUsed = false;
         isOpen = false;
+        elapsedTime = 0f;
     }
 
     public boolean openInspectWindow(){
         if (!isUsed && !isOpen){
-            //open window of the inspection
             isOpen = true;
             isUsed = true;
             return true;
@@ -40,7 +45,6 @@ public class Inspect extends ScalableGameScreen {
 
     public boolean closeInspectWindow(){
         if (isOpen){
-            //open window
             isOpen = false;
             return true;
         }else{
@@ -53,10 +57,6 @@ public class Inspect extends ScalableGameScreen {
             //go back to the main menu, this option becomes unavailable
             GameApp.switchScreen("YourGameScreen");
         }
-    }
-    @Override
-    public void show() {
-
     }
 
     @Override
@@ -83,11 +83,10 @@ public class Inspect extends ScalableGameScreen {
         GameApp.endShapeRendering();
     }
 
-
+    @Override
+    public void show() {}
 
     @Override
-    public void hide() {
-
-    }
+    public void hide() {}
 }
 
