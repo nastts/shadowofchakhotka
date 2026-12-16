@@ -1,7 +1,5 @@
 package nl.saxion.game.Objects.UI_Objects;
 
-import java.io.File;
-
 public class Rectangle {
     public float x;
     public float y;

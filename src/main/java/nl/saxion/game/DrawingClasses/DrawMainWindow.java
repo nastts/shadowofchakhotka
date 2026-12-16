@@ -2,9 +2,7 @@ package nl.saxion.game.DrawingClasses;
 
 
 import nl.saxion.game.ContextClasses.DrawingMainWindowContext;
-import nl.saxion.game.Screens.Inspect.BodyInspection;
-import nl.saxion.game.Screens.Inspect.EyesInspection;
-import nl.saxion.game.Screens.Inspect.TemperatureInspection;
+import nl.saxion.game.Screens.Inspect.*;
 import nl.saxion.gameapp.GameApp;
 
 public class DrawMainWindow extends DrawTemplate<DrawingMainWindowContext> {

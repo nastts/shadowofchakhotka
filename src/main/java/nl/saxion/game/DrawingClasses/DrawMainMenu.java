@@ -4,7 +4,7 @@ import nl.saxion.game.ContextClasses.DrawingMenuContext;
 import nl.saxion.gameapp.GameApp;
 
 public class DrawMainMenu extends DrawTemplate<DrawingMenuContext> {
-  public void draw(DrawingMenuContext context){
+    public void draw(DrawingMenuContext context){
         layerOne(context);
         layerTwo(context);
     }
@@ -22,6 +22,7 @@ public class DrawMainMenu extends DrawTemplate<DrawingMenuContext> {
 
         GameApp.endShapeRendering();
     }
+
     private void layerTwo(DrawingMenuContext context){
         GameApp.startSpriteRendering();
 

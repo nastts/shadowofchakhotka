@@ -12,10 +12,7 @@ public class BodyInspection extends Inspect {
 
     public void startBodyInspection(){
         if (openInspectWindow()){
-            //show the body of a person or change the window to the inspection
             GameApp.switchScreen("BodyInspectionScreen");
-        }else{
-            //idk now what we are going to place there
         }
     }
 

@@ -1,8 +1,6 @@
 package nl.saxion.game.Managers;
 
-import nl.saxion.game.Screens.Inspect.BodyInspection;
-import nl.saxion.game.Screens.Inspect.EyesInspection;
-import nl.saxion.game.Screens.Inspect.TemperatureInspection;
+import nl.saxion.game.Screens.Inspect.*;
 import nl.saxion.gameapp.GameApp;
 
 public class InterfaceStateMachine {

@@ -49,19 +49,67 @@ public class MainWindowScreen extends ScalableGameScreen {
     public final String NPC_COLOR = "orange-100";
 
     //background
-    Rectangle background = new Rectangle(TEXTURE_X, TEXTURE_Y, TEXTURE_WIDTH, TEXTURE_HEIGHT,null, BACKGROUND_FILEPATH);
+    Rectangle background = new Rectangle(
+            TEXTURE_X,
+            TEXTURE_Y,
+            TEXTURE_WIDTH,
+            TEXTURE_HEIGHT,
+            null,
+            BACKGROUND_FILEPATH
+    );
 
     //main table
-    Rectangle mainTable = new Rectangle(TEXTURE_X, TEXTURE_Y, TEXTURE_WIDTH, TEXTURE_HEIGHT,null, MAIN_TABLE_FILEPATH);
+    Rectangle mainTable = new Rectangle(
+            TEXTURE_X,
+            TEXTURE_Y,
+            TEXTURE_WIDTH,
+            TEXTURE_HEIGHT,
+            null,
+            MAIN_TABLE_FILEPATH
+    );
 
     //inspect buttons
-    Rectangle bodyInspectButton = new Rectangle(BODY_BUTTON_X, BUTTON_Y, BUTTON_SIZE, BUTTON_SIZE, BUTTON_INSPECTION_COLOR, null);
-    Rectangle temperatureInspectButton = new Rectangle(TEXTURE_X, TEXTURE_Y, TEXTURE_WIDTH, TEXTURE_HEIGHT,BUTTON_INSPECTION_COLOR, BUTTON_TEMPERATURE_INSPECTION_FILEPATH);
-    Rectangle eyesInspectButton = new Rectangle(TEXTURE_X, TEXTURE_Y, TEXTURE_WIDTH, TEXTURE_HEIGHT,BUTTON_INSPECTION_COLOR, BUTTON_EYE_INSPECTION_FILEPATH);
+    Rectangle bodyInspectButton = new Rectangle(
+            BODY_BUTTON_X,
+            BUTTON_Y,
+            BUTTON_SIZE,
+            BUTTON_SIZE,
+            BUTTON_INSPECTION_COLOR,
+            null
+    );
+    Rectangle temperatureInspectButton = new Rectangle(
+            TEXTURE_X,
+            TEXTURE_Y,
+            TEXTURE_WIDTH,
+            TEXTURE_HEIGHT,
+            BUTTON_INSPECTION_COLOR,
+            BUTTON_TEMPERATURE_INSPECTION_FILEPATH
+    );
+    Rectangle eyesInspectButton = new Rectangle(
+            TEXTURE_X,
+            TEXTURE_Y,
+            TEXTURE_WIDTH,
+            TEXTURE_HEIGHT,
+            BUTTON_INSPECTION_COLOR,
+            BUTTON_EYE_INSPECTION_FILEPATH);
 
     //accept and decline buttons
-    Rectangle acceptButton = new Rectangle(ACCEPT_BUTTON_X, BUTTON_Y, BUTTON_SIZE, BUTTON_SIZE, ACCEPT_BUTTON_COLOR, null);
-    Rectangle declineButton = new Rectangle(DECLINE_BUTTON_X, BUTTON_Y, BUTTON_SIZE, BUTTON_SIZE, DECLINE_BUTTON_COLOR, null);
+    Rectangle acceptButton = new Rectangle(
+            ACCEPT_BUTTON_X,
+            BUTTON_Y,
+            BUTTON_SIZE,
+            BUTTON_SIZE,
+            ACCEPT_BUTTON_COLOR,
+            null
+    );
+    Rectangle declineButton = new Rectangle(
+            DECLINE_BUTTON_X,
+            BUTTON_Y,
+            BUTTON_SIZE,
+            BUTTON_SIZE,
+            DECLINE_BUTTON_COLOR,
+            null
+    );
 
     //NPC
     NPCPosition NPCPosition = new NPCPosition(300, 100, 200, 400);
@@ -97,18 +145,36 @@ public class MainWindowScreen extends ScalableGameScreen {
         GameApp.clearScreen("black");
 
         DrawMainWindow DMW = new DrawMainWindow(bodyInspection, temperatureInspection, eyesInspection);
-        DMW.draw(new DrawingMainWindowContext(getWorldWidth(), getWorldHeight(), background, mainTable, bodyInspectButton, temperatureInspectButton, eyesInspectButton, acceptButton, declineButton, NPCPosition, currentNPC));
+        DMW.draw(new DrawingMainWindowContext(
+                getWorldWidth(),
+                getWorldHeight(),
+                background,
+                mainTable,
+                bodyInspectButton,
+                temperatureInspectButton,
+                eyesInspectButton,
+                acceptButton,
+                declineButton,
+                NPCPosition,
+                currentNPC
+        ));
 
         if (GameApp.isButtonJustPressed(Input.Buttons.LEFT)) {
             //now, there is no functionality related to sorting people to accept or decline, only changing NPCs
-            if ((mouseX >= acceptButton.x && mouseX <= acceptButton.x + acceptButton.width) && (mouseY >= acceptButton.y && mouseY <= acceptButton.y + acceptButton.height)) {
+            if (
+                    (mouseX >= acceptButton.x && mouseX <= acceptButton.x + acceptButton.width) &&
+                    (mouseY >= acceptButton.y && mouseY <= acceptButton.y + acceptButton.height)
+            ){
                 if (npcManager.changeCurrentNPCindex()) {
                     currentNPC = npcManager.getCurrentNPC();
                     bodyInspection.resetInspection();
                     temperatureInspection.resetInspection();
                     eyesInspection.resetInspection();
                 }
-            } else if ((mouseX >= declineButton.x && mouseX <= declineButton.x + declineButton.width) && (mouseY >= declineButton.y && mouseY <= declineButton.y + declineButton.height)) {
+            } else if (
+                    (mouseX >= declineButton.x && mouseX <= declineButton.x + declineButton.width) &&
+                    (mouseY >= declineButton.y && mouseY <= declineButton.y + declineButton.height)
+            ){
                 if (npcManager.changeCurrentNPCindex()) {
                     currentNPC = npcManager.getCurrentNPC();
                     bodyInspection.resetInspection();
@@ -116,11 +182,20 @@ public class MainWindowScreen extends ScalableGameScreen {
                     eyesInspection.resetInspection();
                 }
                 //inspection buttons
-            } else if ((mouseX >= bodyInspectButton.x && mouseX <= bodyInspectButton.x + bodyInspectButton.width) && (mouseY >= bodyInspectButton.y && mouseY <= bodyInspectButton.y + bodyInspectButton.height)) {
+            } else if (
+                    (mouseX >= bodyInspectButton.x && mouseX <= bodyInspectButton.x + bodyInspectButton.width) &&
+                    (mouseY >= bodyInspectButton.y && mouseY <= bodyInspectButton.y + bodyInspectButton.height)
+            ){
                 interfaceStateMachine.openBodyInspection(bodyInspection);
-            }else if ((mouseX >= TEMPERATURE_BUTTON_X && mouseX <= TEMPERATURE_BUTTON_X + BUTTON_SIZE) && (mouseY >= BUTTON_Y && mouseY <= BUTTON_Y + BUTTON_SIZE)) {
+            }else if (
+                    (mouseX >= TEMPERATURE_BUTTON_X && mouseX <= TEMPERATURE_BUTTON_X + BUTTON_SIZE) &&
+                    (mouseY >= BUTTON_Y && mouseY <= BUTTON_Y + BUTTON_SIZE)
+            ){
                 interfaceStateMachine.openTemperatureInspection(temperatureInspection, npcManager);
-            }else if ((mouseX >= EYES_BUTTON_X && mouseX <= EYES_BUTTON_X + BUTTON_SIZE) && (mouseY >= BUTTON_Y && mouseY <= BUTTON_Y + BUTTON_SIZE)) {
+            }else if (
+                    (mouseX >= EYES_BUTTON_X && mouseX <= EYES_BUTTON_X + BUTTON_SIZE) &&
+                    (mouseY >= BUTTON_Y && mouseY <= BUTTON_Y + BUTTON_SIZE)
+            ){
                 interfaceStateMachine.openEyesInspection(eyesInspection, npcManager);
             }
         }
