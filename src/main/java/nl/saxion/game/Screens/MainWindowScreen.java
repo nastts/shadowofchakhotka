@@ -3,6 +3,7 @@ package nl.saxion.game.Screens;
 import com.badlogic.gdx.Input;
 import nl.saxion.game.ContextClasses.DrawingMainWindowContext;
 import nl.saxion.game.DrawingClasses.DrawMainWindow;
+import nl.saxion.game.Managers.InterfaceStateMachine;
 import nl.saxion.game.Managers.NPCManager;
 import nl.saxion.game.Objects.Rectangle;
 import nl.saxion.game.Objects.NPC;
@@ -17,11 +18,12 @@ import java.io.FileNotFoundException;
 
 public class MainWindowScreen extends ScalableGameScreen {
 
-    public MainWindowScreen(BodyInspection bodyInspection, TemperatureInspection temperatureInspection, EyesInspection eyesInspection) throws FileNotFoundException {
+    public MainWindowScreen(BodyInspection bodyInspection, TemperatureInspection temperatureInspection, EyesInspection eyesInspection, InterfaceStateMachine interfaceStateMachine) throws FileNotFoundException {
         super(1280, 720);
         this.bodyInspection = bodyInspection;
         this.temperatureInspection = temperatureInspection;
         this.eyesInspection = eyesInspection;
+        this.interfaceStateMachine = interfaceStateMachine;
     }
 
     public final float TEXTURE_WIDTH = getWorldWidth();
@@ -43,7 +45,7 @@ public class MainWindowScreen extends ScalableGameScreen {
     public final String ACCEPT_BUTTON_COLOR = "red-500";
     public final String DECLINE_BUTTON_COLOR = "green-500";
 
-    public final float BUTTON_Y = 100;
+    public final float BUTTON_Y = 50;
     public final float BUTTON_SIZE = 100;
     public final String BUTTON_INSPECTION_COLOR = "sky-500";
 
@@ -73,6 +75,8 @@ public class MainWindowScreen extends ScalableGameScreen {
     BodyInspection bodyInspection;
     EyesInspection eyesInspection;
     TemperatureInspection temperatureInspection;
+
+    InterfaceStateMachine interfaceStateMachine;
 
     @Override
     public void show() {
@@ -116,15 +120,14 @@ public class MainWindowScreen extends ScalableGameScreen {
                 }
                 //inspection buttons
             } else if ((mouseX >= bodyInspectButton.x && mouseX <= bodyInspectButton.x + bodyInspectButton.width) && (mouseY >= bodyInspectButton.y && mouseY <= bodyInspectButton.y + bodyInspectButton.height)) {
-                bodyInspection.startBodyInspection();
+                interfaceStateMachine.openBodyInspection(bodyInspection);
             }else if ((mouseX >= TEMPERATURE_BUTTON_X && mouseX <= TEMPERATURE_BUTTON_X + BUTTON_SIZE) && (mouseY >= BUTTON_Y && mouseY <= BUTTON_Y + BUTTON_SIZE)) {
-                temperatureInspection.startTemperatureInspection(npcManager);
+                interfaceStateMachine.openTemperatureInspection(temperatureInspection, npcManager);
             }else if ((mouseX >= EYES_BUTTON_X && mouseX <= EYES_BUTTON_X + BUTTON_SIZE) && (mouseY >= BUTTON_Y && mouseY <= BUTTON_Y + BUTTON_SIZE)) {
-                eyesInspection.startEyesInspection(npcManager);
+                interfaceStateMachine.openEyesInspection(eyesInspection, npcManager);
             }
         }
     }
-
 
     @Override
     public void hide() {
