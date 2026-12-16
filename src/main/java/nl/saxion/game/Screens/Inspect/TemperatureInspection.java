@@ -10,8 +10,9 @@ import nl.saxion.gameapp.GameApp;
 import java.io.FileNotFoundException;
 
 public class TemperatureInspection extends Inspect{
-    public TemperatureInspection(InterfaceStateMachine interfaceStateMachine) throws FileNotFoundException {
+    public TemperatureInspection(InterfaceStateMachine interfaceStateMachine, NPCManager npcManager) throws FileNotFoundException {
         super(interfaceStateMachine);
+        this.npcManager = npcManager;
     }
 
     //objects
@@ -44,13 +45,6 @@ public class TemperatureInspection extends Inspect{
             temperatureY,
             "yellow-300", temperatureInspectButton
     );
-
-    public void startTemperatureInspection(NPCManager npcManager){
-        this.npcManager = npcManager;
-        if (openInspectWindow()){
-            GameApp.switchScreen("TemperatureInspectionScreen");
-        }
-    }
 
     @Override
     public void render(float delta) {

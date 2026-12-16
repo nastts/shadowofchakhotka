@@ -10,8 +10,9 @@ import nl.saxion.gameapp.GameApp;
 import java.io.FileNotFoundException;
 
 public class EyesInspection extends Inspect{
-    public EyesInspection(InterfaceStateMachine interfaceStateMachine) throws FileNotFoundException {
+    public EyesInspection(InterfaceStateMachine interfaceStateMachine, NPCManager npcManager) throws FileNotFoundException {
         super(interfaceStateMachine);
+        this.npcManager = npcManager;
     }
 
     public final float INSPECTION_BUTTON_LIGHT_X = 200;
@@ -42,15 +43,6 @@ public class EyesInspection extends Inspect{
             eyeInspectionLight
     );
 
-
-
-    public void startEyesInspection(NPCManager npcManager){
-        this.npcManager = npcManager;
-        if (openInspectWindow()){
-            GameApp.switchScreen("EyesInspectionScreen");
-        }
-    }
-
     @Override
     public void render(float delta) {
         super.render(delta);
@@ -60,7 +52,10 @@ public class EyesInspection extends Inspect{
         DEI.drawButton(DEIC);
 
         if (GameApp.isButtonPressed(Input.Buttons.LEFT)) {
-            if ((mouseX >= eyeInspectionButton.x && mouseX <= eyeInspectionButton.x + eyeInspectionButton.width) && (mouseY >= eyeInspectionButton.y && mouseY <= eyeInspectionButton.y + eyeInspectionButton.height)) {
+            if (
+                    (mouseX >= eyeInspectionButton.x && mouseX <= eyeInspectionButton.x + eyeInspectionButton.width) &&
+                    (mouseY >= eyeInspectionButton.y && mouseY <= eyeInspectionButton.y + eyeInspectionButton.height)
+            ){
 
                 DEI.drawLight(DEIC);
 

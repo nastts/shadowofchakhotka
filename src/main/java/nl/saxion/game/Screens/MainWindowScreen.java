@@ -15,12 +15,13 @@ import java.io.FileNotFoundException;
 
 public class MainWindowScreen extends ScalableGameScreen {
 
-    public MainWindowScreen(BodyInspection bodyInspection, TemperatureInspection temperatureInspection, EyesInspection eyesInspection, InterfaceStateMachine interfaceStateMachine) throws FileNotFoundException {
+    public MainWindowScreen(BodyInspection bodyInspection, TemperatureInspection temperatureInspection, EyesInspection eyesInspection, InterfaceStateMachine interfaceStateMachine, NPCManager npcManager) throws FileNotFoundException {
         super(1280, 720);
         this.bodyInspection = bodyInspection;
         this.temperatureInspection = temperatureInspection;
         this.eyesInspection = eyesInspection;
         this.interfaceStateMachine = interfaceStateMachine;
+        this.npcManager = npcManager;
     }
 
     public final float TEXTURE_WIDTH = getWorldWidth();
@@ -113,7 +114,7 @@ public class MainWindowScreen extends ScalableGameScreen {
 
     //NPC
     NPCPosition NPCPosition = new NPCPosition(300, 100, 200, 400);
-    NPCManager npcManager = new NPCManager();
+    NPCManager npcManager;
     NPC currentNPC;
 
     //inspection
@@ -186,7 +187,7 @@ public class MainWindowScreen extends ScalableGameScreen {
                     (mouseX >= bodyInspectButton.x && mouseX <= bodyInspectButton.x + bodyInspectButton.width) &&
                     (mouseY >= bodyInspectButton.y && mouseY <= bodyInspectButton.y + bodyInspectButton.height)
             ){
-                interfaceStateMachine.openBodyInspection(bodyInspection);
+                interfaceStateMachine.openBodyInspection(bodyInspection, npcManager);
             }else if (
                     (mouseX >= TEMPERATURE_BUTTON_X && mouseX <= TEMPERATURE_BUTTON_X + BUTTON_SIZE) &&
                     (mouseY >= BUTTON_Y && mouseY <= BUTTON_Y + BUTTON_SIZE)

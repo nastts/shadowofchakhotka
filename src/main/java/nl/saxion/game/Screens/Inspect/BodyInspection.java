@@ -1,20 +1,18 @@
 package nl.saxion.game.Screens.Inspect;
 
 import nl.saxion.game.Managers.InterfaceStateMachine;
+import nl.saxion.game.Managers.NPCManager;
 import nl.saxion.gameapp.GameApp;
 
 import java.io.FileNotFoundException;
 
 public class BodyInspection extends Inspect {
-    public BodyInspection(InterfaceStateMachine interfaceStateMachine) throws FileNotFoundException {
+    public BodyInspection(InterfaceStateMachine interfaceStateMachine, NPCManager npcManager) throws FileNotFoundException {
         super(interfaceStateMachine);
+        this.npcManager = npcManager;
     }
 
-    public void startBodyInspection(){
-        if (openInspectWindow()){
-            GameApp.switchScreen("BodyInspectionScreen");
-        }
-    }
+    NPCManager npcManager;
 
     @Override
     public void render(float delta) {
