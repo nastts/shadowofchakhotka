@@ -8,19 +8,18 @@ import java.util.Objects;
 import java.util.Scanner;
 import static nl.saxion.game.Managers.Helper.*;
 
-public class NPCManager {
+public class NPCCreator {
     private final ArrayList<ArrayList<String>> firstNames; //first array is for Male names second is for female names
     private final ArrayList<ArrayList<String>> lastNames;
     private final ArrayList<NPC> npcList;
     private int currentNPCindex;
     private final ArrayList<StoryNPC> storyNPCS;
 
-    public NPCManager() throws FileNotFoundException {
-       this.firstNames = getNamesFromFile(new File("src/main/resources/NPC name files/First names.txt"));
-       this.lastNames = getNamesFromFile(new File("src/main/resources/NPC name files/LastNames.txt"));
+    public NPCCreator() throws FileNotFoundException {
+       this.firstNames = getNamesFromFile(new File("src/main/resources/NPC files/NPC names/First names.txt"));
+       this.lastNames = getNamesFromFile(new File("src/main/resources/NPC files/NPC names/LastNames.txt"));
        this.npcList = createNpcs();
        this.storyNPCS = loadStoryNpcs();
-       this.currentNPCindex = 0;
     }
 
     private ArrayList<ArrayList<String>> getNamesFromFile(File inputFile) throws FileNotFoundException {
@@ -56,7 +55,7 @@ public class NPCManager {
         ArrayList<File> npcFiles = new ArrayList<>();
         ArrayList<StoryNPC> output = new ArrayList<>();
 
-        File temp = new File("src/main/resources/StoryNPCS/NPCFiles");
+        File temp = new File("src/main/resources/NPC files/StoryNPCS/NPCFiles");
         Scanner scr = new Scanner(temp);
 
         while(scr.hasNextLine()){
@@ -90,11 +89,11 @@ public class NPCManager {
         while(scr.hasNextLine()){
 
             String line = scr.nextLine();
-            if(line.equalsIgnoreCase("*")){
-                eventIndex++;
+            if(line.equalsIgnoreCase("*")){//checks if the line is a star or not,
+                eventIndex++;                          // if it is then it creates a new dialogue array and starts filling it instead
                 tempDialogue.add(new Dialogue());
             }
-            else if(index==0){
+            else if(index==0){                                  //The dialogue input alters. 0 is always the NPC 1 is always the player
                 tempDialogue.get(eventIndex).addNPCSpeech(line);
             } else if(index == 1) {
                 tempDialogue.get(eventIndex).addPlayerReply(line);
@@ -102,6 +101,7 @@ public class NPCManager {
             if(index == 1) index=0;
             index++;
         }
+
         StoryNPC output = new StoryNPC(name, null, tempDialogue);
         scr.close();
 
@@ -206,6 +206,10 @@ public class NPCManager {
         } else if(isBetween(sicknessLevel,51,90)){
             return 2;
         } else return 3;
+    }
+
+    public ArrayList<NPC> getNpcList(){
+        return npcList;
     }
 
 

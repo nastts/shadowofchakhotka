@@ -2,6 +2,7 @@ package nl.saxion.game.Screens.Inspect;
 
 import com.badlogic.gdx.Input;
 import nl.saxion.game.Managers.InterfaceStateMachine;
+import nl.saxion.game.Managers.NPCCreator;
 import nl.saxion.gameapp.GameApp;
 import nl.saxion.gameapp.screens.ScalableGameScreen;
 

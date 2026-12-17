@@ -10,7 +10,7 @@ import java.io.FileNotFoundException;
 public class Main {
     public static void main(String[] args) throws FileNotFoundException {
 
-        NPCManager npcManager = new NPCManager();
+        NPCCreator npcManager = new NPCCreator();
         InterfaceStateMachine interfaceStateMachine = new InterfaceStateMachine();
         BodyInspection bodyInspection = new BodyInspection(interfaceStateMachine, npcManager);
         TemperatureInspection temperatureInspection = new TemperatureInspection(interfaceStateMachine, npcManager);

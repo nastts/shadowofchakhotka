@@ -6,7 +6,7 @@ import nl.saxion.gameapp.GameApp;
 public class InterfaceStateMachine {
     public String currentState = GameState.MENU.screen;
 
-    NPCManager npcManager;
+    NPCCreator npcManager;
 
     public String getCurrentState(){
         return currentState;
@@ -39,7 +39,7 @@ public class InterfaceStateMachine {
         }
     }
 
-    public void openBodyInspection(BodyInspection bodyInspection, NPCManager npcManager){
+    public void openBodyInspection(BodyInspection bodyInspection, NPCCreator npcManager){
         this.npcManager = npcManager;
         if (currentState.equalsIgnoreCase(GameState.GAME.screen)){
             if (bodyInspection.openInspectWindow()){
@@ -49,7 +49,7 @@ public class InterfaceStateMachine {
         }
     }
 
-    public void openTemperatureInspection(TemperatureInspection temperatureInspection, NPCManager npcManager){
+    public void openTemperatureInspection(TemperatureInspection temperatureInspection, NPCCreator npcManager){
         this.npcManager = npcManager;
         if (currentState.equalsIgnoreCase(GameState.GAME.screen)){
             if (temperatureInspection.openInspectWindow()){
@@ -59,7 +59,7 @@ public class InterfaceStateMachine {
         }
     }
 
-    public void openEyesInspection(EyesInspection eyesInspection, NPCManager npcManager){
+    public void openEyesInspection(EyesInspection eyesInspection, NPCCreator npcManager){
         this.npcManager = npcManager;
         if (currentState.equalsIgnoreCase(GameState.GAME.screen)){
             if(eyesInspection.openInspectWindow()){

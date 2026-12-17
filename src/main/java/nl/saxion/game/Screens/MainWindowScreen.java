@@ -3,8 +3,8 @@ package nl.saxion.game.Screens;
 import com.badlogic.gdx.Input;
 import nl.saxion.game.ContextClasses.DrawingMainWindowContext;
 import nl.saxion.game.DrawingClasses.DrawMainWindow;
+import nl.saxion.game.Managers.NPCCreator;
 import nl.saxion.game.Managers.InterfaceStateMachine;
-import nl.saxion.game.Managers.NPCManager;
 import nl.saxion.game.Objects.NPC_Objects.*;
 import nl.saxion.game.Objects.UI_Objects.*;
 import nl.saxion.game.Screens.Inspect.*;
@@ -15,7 +15,7 @@ import java.io.FileNotFoundException;
 
 public class MainWindowScreen extends ScalableGameScreen {
 
-    public MainWindowScreen(BodyInspection bodyInspection, TemperatureInspection temperatureInspection, EyesInspection eyesInspection, InterfaceStateMachine interfaceStateMachine, NPCManager npcManager) throws FileNotFoundException {
+    public MainWindowScreen(BodyInspection bodyInspection, TemperatureInspection temperatureInspection, EyesInspection eyesInspection, InterfaceStateMachine interfaceStateMachine, NPCCreator npcManager) throws FileNotFoundException {
         super(1280, 720);
         this.bodyInspection = bodyInspection;
         this.temperatureInspection = temperatureInspection;
@@ -114,7 +114,7 @@ public class MainWindowScreen extends ScalableGameScreen {
 
     //NPC
     NPCPosition NPCPosition = new NPCPosition(300, 100, 200, 400);
-    NPCManager npcManager;
+    NPCCreator npcManager;
     NPC currentNPC;
 
     //inspection

@@ -1,4 +1,4 @@
-Name
+Name, bellow the name are the dialogues. Each day/event has to be separated by a *
 John Wick
 NPC dialogue 1
 Player dialogue 1

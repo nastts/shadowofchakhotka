@@ -10,16 +10,18 @@ import nl.saxion.gameapp.GameApp;
 import java.io.FileNotFoundException;
 
 public class EyesInspection extends Inspect{
-    public EyesInspection(InterfaceStateMachine interfaceStateMachine, NPCManager npcManager) throws FileNotFoundException {
+
+
+    public EyesInspection(InterfaceStateMachine interfaceStateMachine, NPCCreator npcManager) throws FileNotFoundException {
         super(interfaceStateMachine);
-        this.npcManager = npcManager;
+        this.npcCreator = npcManager;
     }
 
     public final float INSPECTION_BUTTON_LIGHT_X = 200;
     public final float INSPECTION_BUTTON_LIGHT_Y = 100;
     public final float INSPECTION_BUTTON_LIGHT_SIZE = 100;
 
-    NPCManager npcManager;
+    NPCCreator npcCreator;
     Rectangle eyeInspectionButton = new Rectangle(INSPECTION_BUTTON_X,
             INSPECTION_BUTTON_Y,
             INSPECTION_BUTTON_SIZE,
